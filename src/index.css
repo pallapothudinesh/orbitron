@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: #040610;
+    font-family: 'Rajdhani', 'Inter', system-ui, sans-serif;
+    user-select: none;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Orbitron', system-ui, sans-serif;
+  }
+  .glass-panel {
+    background: linear-gradient(145deg, rgba(10, 16, 38, 0.86), rgba(5, 8, 20, 0.92));
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(0, 240, 255, 0.22);
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .glass-panel-purple {
+    background: linear-gradient(145deg, rgba(16, 12, 38, 0.88), rgba(7, 6, 20, 0.94));
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(168, 85, 247, 0.28);
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .neon-text-blue {
+    text-shadow: 0 0 12px rgba(0, 240, 255, 0.7), 0 0 28px rgba(0, 240, 255, 0.35);
+  }
+  .neon-text-orange {
+    text-shadow: 0 0 12px rgba(255, 107, 0, 0.75), 0 0 24px rgba(255, 107, 0, 0.4);
+  }
+  .neon-text-purple {
+    text-shadow: 0 0 12px rgba(168, 85, 247, 0.75), 0 0 24px rgba(168, 85, 247, 0.4);
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.5);
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(0, 240, 255, 0.35);
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 240, 255, 0.65);
+  }
+  .cosmic-grain-overlay {
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    opacity: 0.16;
+    mix-blend-mode: soft-light;
+  }
+}
+
+/* ============================================================================
+   COSMIC TEMPLATES — Editorial Museum-Grade Overrides (Inactive by default)
+   ============================================================================ */
+
+[data-cosmic-template='celestial_swallows'],
+[data-cosmic-template='celestial_emblem'] {
+  --ct-bg: #080808;
+  --ct-fg: #e8e1cc;
+  --ct-muted: #8a867d;
+  --ct-surface: #202020;
+  --ct-panel-top: rgba(32, 32, 32, 0.88);
+  --ct-panel-bottom: rgba(8, 8, 8, 0.94);
+  --ct-border: rgba(232, 225, 204, 0.22);
+  --ct-border-strong: rgba(232, 225, 204, 0.48);
+  --ct-highlight: rgba(232, 225, 204, 0.14);
+  --ct-font-display: 'Cinzel', serif;
+  --ct-font-body: 'Cormorant Garamond', Georgia, serif;
+}
+
+[data-cosmic-template='ancient_cosmos'] {
+  --ct-bg: #090806;
+  --ct-fg: #dfd3b8;
+  --ct-muted: #8c7f66;
+  --ct-surface: #1f1b15;
+  --ct-panel-top: rgba(31, 27, 21, 0.88);
+  --ct-panel-bottom: rgba(9, 8, 6, 0.94);
+  --ct-border: rgba(223, 211, 184, 0.22);
+  --ct-border-strong: rgba(223, 211, 184, 0.46);
+  --ct-highlight: rgba(223, 211, 184, 0.13);
+  --ct-font-display: 'Cinzel', serif;
+  --ct-font-body: 'Cormorant Garamond', Georgia, serif;
+}
+
+[data-cosmic-template='solar_ornament'] {
+  --ct-bg: #0a0805;
+  --ct-fg: #f2e5c6;
+  --ct-muted: #c9a96e;
+  --ct-surface: #241d13;
+  --ct-panel-top: rgba(36, 29, 19, 0.88);
+  --ct-panel-bottom: rgba(10, 8, 5, 0.94);
+  --ct-border: rgba(201, 169, 110, 0.28);
+  --ct-border-strong: rgba(242, 229, 198, 0.52);
+  --ct-highlight: rgba(242, 229, 198, 0.15);
+  --ct-font-display: 'Cinzel', serif;
+  --ct-font-body: 'Rajdhani', sans-serif;
+}
+
+[data-cosmic-template='galactic_monochrome'] {
+  --ct-bg: #050505;
+  --ct-fg: #f4f4f0;
+  --ct-muted: #888884;
+  --ct-surface: #1a1a1a;
+  --ct-panel-top: rgba(26, 26, 26, 0.9);
+  --ct-panel-bottom: rgba(5, 5, 5, 0.95);
+  --ct-border: rgba(244, 244, 240, 0.2);
+  --ct-border-strong: rgba(244, 244, 240, 0.46);
+  --ct-highlight: rgba(244, 244, 240, 0.12);
+  --ct-font-display: 'Space Grotesk', sans-serif;
+  --ct-font-body: 'Rajdhani', sans-serif;
+}
+
+[data-cosmic-template='cosmic_engraving'] {
+  --ct-bg: #0b0a08;
+  --ct-fg: #e4dec9;
+  --ct-muted: #7e796d;
+  --ct-surface: #211f1a;
+  --ct-panel-top: rgba(33, 31, 26, 0.88);
+  --ct-panel-bottom: rgba(11, 10, 8, 0.94);
+  --ct-border: rgba(228, 222, 201, 0.22);
+  --ct-border-strong: rgba(228, 222, 201, 0.45);
+  --ct-highlight: rgba(228, 222, 201, 0.13);
+  --ct-font-display: 'Cormorant Garamond', Georgia, serif;
+  --ct-font-body: 'Cormorant Garamond', Georgia, serif;
+}
+
+[data-cosmic-template='modern_celestial'] {
+  --ct-bg: #070709;
+  --ct-fg: #eae4d5;
+  --ct-muted: #8e8a82;
+  --ct-surface: #1c1c20;
+  --ct-panel-top: rgba(28, 28, 32, 0.88);
+  --ct-panel-bottom: rgba(7, 7, 9, 0.95);
+  --ct-border: rgba(234, 228, 213, 0.21);
+  --ct-border-strong: rgba(234, 228, 213, 0.45);
+  --ct-highlight: rgba(234, 228, 213, 0.13);
+  --ct-font-display: 'Space Grotesk', sans-serif;
+  --ct-font-body: 'Space Grotesk', sans-serif;
+}
+
+html[data-cosmic-template],
+html[data-cosmic-template] body,
+html[data-cosmic-template] #root {
+  background-color: var(--ct-bg);
+  background: var(--ct-bg);
+  color: var(--ct-fg);
+  font-family: var(--ct-font-body);
+}
+
+html[data-cosmic-template] .font-display {
+  font-family: var(--ct-font-display);
+  letter-spacing: 0.04em;
+}
+
+html[data-cosmic-template] .glass-panel,
+html[data-cosmic-template] .glass-panel-purple {
+  background: linear-gradient(155deg, var(--ct-panel-top), var(--ct-panel-bottom));
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--ct-border);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 var(--ct-highlight);
+}
+
+html[data-cosmic-template] .neon-text-blue,
+html[data-cosmic-template] .neon-text-purple,
+html[data-cosmic-template] .neon-text-orange {
+  color: var(--ct-fg);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+html[data-cosmic-template] .neon-text-orange {
+  color: var(--ct-muted);
+}
+
+html[data-cosmic-template] .custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--ct-bg);
+}
+
+html[data-cosmic-template] .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--ct-border);
+  border-radius: 2px;
+}
+
+html[data-cosmic-template] .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--ct-border-strong);
+}
