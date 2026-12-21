@@ -8,9 +8,7 @@ import {
   getUpgradeCost,
 } from '../data/presets';
 import { getGameModeById } from '../data/gameModes';
-import { isValidCosmicTemplateId } from '../data/cosmicTemplates';
 import {
-  CosmicTemplateId,
   GameModeId,
   GameSettings,
   GraphicsQuality,
@@ -35,7 +33,6 @@ interface PersistedData {
   completedMissionIds: string[];
   completedModeIds: GameModeId[];
   settings: GameSettings;
-  activeTemplateId: CosmicTemplateId | null;
 }
 
 const DEFAULT_SETTINGS: GameSettings = {
@@ -57,7 +54,6 @@ const DEFAULT_PERSISTED: PersistedData = {
   completedMissionIds: [],
   completedModeIds: [],
   settings: { ...DEFAULT_SETTINGS },
-  activeTemplateId: null,
 };
 
 function clampVolume(value: unknown, fallback: number): number {
@@ -111,9 +107,6 @@ function loadPersisted(): PersistedData {
             ? rawSettings.autoPerformance
             : DEFAULT_SETTINGS.autoPerformance,
       },
-      activeTemplateId: isValidCosmicTemplateId(parsed.activeTemplateId)
-        ? parsed.activeTemplateId
-        : null,
     };
   } catch {
     return {
@@ -173,6 +166,7 @@ const INITIAL_HUD: LiveHudState = {
 
 interface GameStore extends PersistedData {
   screen: ScreenView;
+  lastHubScreen: 'home' | 'menu';
   playPhase: PlayPhase;
   selectedMissionId: string;
   selectedModeId: GameModeId;
@@ -183,6 +177,7 @@ interface GameStore extends PersistedData {
   effectiveQuality: GraphicsQuality;
 
   setScreen: (screen: ScreenView) => void;
+  goBackToHub: () => void;
   startMission: (missionId?: string) => void;
   startGameMode: (modeId: GameModeId, skipBriefing?: boolean) => void;
   beginActiveFlight: () => void;
@@ -218,7 +213,6 @@ interface GameStore extends PersistedData {
   // Settings
   updateSettings: (partial: Partial<GameSettings>) => void;
   setEffectiveQuality: (quality: GraphicsQuality) => void;
-  setActiveTemplate: (id: CosmicTemplateId | null) => void;
   resetAllProgress: () => void;
   getActiveRocket: () => RocketConfig;
 }
@@ -250,7 +244,6 @@ function syncPersist(state: GameStore): PersistedData {
     completedMissionIds: state.completedMissionIds,
     completedModeIds: state.completedModeIds,
     settings: state.settings,
-    activeTemplateId: state.activeTemplateId,
   };
   savePersisted(data);
   return data;
@@ -258,7 +251,8 @@ function syncPersist(state: GameStore): PersistedData {
 
 export const useGameStore = create<GameStore>((set, get) => ({
   ...initialPersisted,
-  screen: 'menu',
+  screen: 'home',
+  lastHubScreen: 'home',
   playPhase: 'active',
   selectedMissionId: MISSIONS[0].id,
   selectedModeId: 'galaxy_war',
@@ -270,14 +264,28 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   setScreen: (screen) => {
     AudioManager.playUiClick();
+    const currentScreen = get().screen;
+    const nextHub: 'home' | 'menu' =
+      currentScreen === 'home' || currentScreen === 'menu'
+        ? currentScreen
+        : get().lastHubScreen;
     if (screen !== 'playing') {
       AudioManager.stopEngine();
       AudioManager.stopMusic();
       clearPendingFlash();
-      set({ screen, screenFlash: null });
+      set({
+        screen,
+        lastHubScreen: screen === 'home' || screen === 'menu' ? screen : nextHub,
+        screenFlash: null,
+      });
       return;
     }
-    set({ screen });
+    set({ screen, lastHubScreen: nextHub });
+  },
+
+  goBackToHub: () => {
+    const target = get().lastHubScreen || 'home';
+    get().setScreen(target);
   },
 
   startMission: (missionId) => {
@@ -630,16 +638,6 @@ export const useGameStore = create<GameStore>((set, get) => ({
     set({ effectiveQuality: quality });
   },
 
-  setActiveTemplate: (id) => {
-    AudioManager.playUiClick();
-    const nextId = id && isValidCosmicTemplateId(id) ? id : null;
-    set((s) => {
-      const updated = { ...s, activeTemplateId: nextId };
-      syncPersist(updated);
-      return { activeTemplateId: nextId };
-    });
-  },
-
   resetAllProgress: () => {
     clearPendingFlash();
     AudioManager.stopEngine();
@@ -655,7 +653,6 @@ export const useGameStore = create<GameStore>((set, get) => ({
       completedMissionIds: [],
       completedModeIds: [],
       settings: { ...DEFAULT_SETTINGS },
-      activeTemplateId: null,
     };
     savePersisted(freshData);
     AudioManager.setVolumes(

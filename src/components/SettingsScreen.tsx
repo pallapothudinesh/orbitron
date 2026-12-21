@@ -14,37 +14,39 @@ export const SettingsScreen: React.FC<{ onBack?: () => void }> = ({ onBack }) =>
   const effectiveQuality = useGameStore((s) => s.effectiveQuality);
   const updateSettings = useGameStore((s) => s.updateSettings);
   const resetAllProgress = useGameStore((s) => s.resetAllProgress);
-  const setScreen = useGameStore((s) => s.setScreen);
+  const goBackToHub = useGameStore((s) => s.goBackToHub);
   const [confirmReset, setConfirmReset] = useState(false);
 
   const handleBack = () => {
     if (onBack) onBack();
-    else setScreen('menu');
+    else goBackToHub();
   };
 
   return (
-    <div className="w-full h-full flex flex-col bg-[#040610] overflow-hidden">
-      <header className="flex items-center gap-3 px-5 py-3.5 border-b border-cyan-500/20 bg-slate-950/85 backdrop-blur-md">
+    <div className="w-full h-full flex flex-col bg-[#F7F9FC] text-[#172033] overflow-hidden">
+      <header className="flex items-center gap-3 px-5 py-3.5 border-b border-[#E1E7EF] bg-[#FFFFFF]">
         <button
           onClick={handleBack}
-          className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-400 text-slate-200 text-sm transition"
+          className="flex items-center gap-2 px-3.5 py-2 rounded-xl rv-btn-secondary text-sm font-semibold"
         >
           <ArrowLeft className="w-4 h-4" /> Back
         </button>
         <div>
-          <h1 className="font-display text-xl font-bold tracking-wider text-cyan-400 neon-text-blue">
+          <h1 className="font-display text-xl font-bold tracking-tight text-[#172033]">
             SYSTEM SETTINGS
           </h1>
-          <p className="text-xs text-slate-400">Configure audio, graphics quality, and gameplay options</p>
+          <p className="text-xs text-[#687386]">
+            Configure audio, graphics quality, and gameplay options
+          </p>
         </div>
       </header>
 
       <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
         <div className="max-w-2xl mx-auto space-y-5">
           {/* Audio */}
-          <section className="glass-panel rounded-2xl p-5 space-y-4">
-            <div className="flex items-center gap-2 text-cyan-400 font-display text-sm font-bold">
-              <Volume2 className="w-4 h-4" /> AUDIO CONTROLS
+          <section className="rv-card rounded-2xl p-6 space-y-4">
+            <div className="flex items-center gap-2 text-[#D97706] font-display text-sm font-bold">
+              <Volume2 className="w-4 h-4 text-[#F39A32]" /> AUDIO CONTROLS
             </div>
 
             {(
@@ -54,10 +56,12 @@ export const SettingsScreen: React.FC<{ onBack?: () => void }> = ({ onBack }) =>
                 ['SFX & Engine Volume', 'sfxVolume'],
               ] as const
             ).map(([label, key]) => (
-              <div key={key} className="space-y-1">
+              <div key={key} className="space-y-1.5">
                 <div className="flex justify-between text-sm">
-                  <span className="text-slate-200">{label}</span>
-                  <span className="text-cyan-300 font-mono">{Math.round(settings[key] * 100)}%</span>
+                  <span className="text-[#172033] font-medium">{label}</span>
+                  <span className="text-[#D97706] font-mono font-bold">
+                    {Math.round(settings[key] * 100)}%
+                  </span>
                 </div>
                 <input
                   type="range"
@@ -66,22 +70,22 @@ export const SettingsScreen: React.FC<{ onBack?: () => void }> = ({ onBack }) =>
                   step={0.05}
                   value={settings[key]}
                   onChange={(e) => updateSettings({ [key]: parseFloat(e.target.value) })}
-                  className="w-full accent-cyan-400 cursor-pointer"
+                  className="w-full accent-[#F39A32] cursor-pointer"
                 />
               </div>
             ))}
           </section>
 
           {/* Visuals */}
-          <section className="glass-panel rounded-2xl p-5 space-y-4">
-            <div className="flex items-center gap-2 text-purple-400 font-display text-sm font-bold">
-              <Monitor className="w-4 h-4" /> GRAPHICS & CAMERA
+          <section className="rv-card rounded-2xl p-6 space-y-4">
+            <div className="flex items-center gap-2 text-[#172033] font-display text-sm font-bold">
+              <Monitor className="w-4 h-4 text-[#F39A32]" /> GRAPHICS &amp; CAMERA
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <div className="text-sm font-semibold text-white">Graphics Quality</div>
-                <div className="text-xs text-slate-400">
+                <div className="text-sm font-semibold text-[#172033]">Graphics Quality</div>
+                <div className="text-xs text-[#687386]">
                   {QUALITY_OPTIONS.find((opt) => opt.value === settings.graphicsQuality)?.hint}
                 </div>
               </div>
@@ -90,10 +94,10 @@ export const SettingsScreen: React.FC<{ onBack?: () => void }> = ({ onBack }) =>
                   <button
                     key={q.value}
                     onClick={() => updateSettings({ graphicsQuality: q.value })}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase border transition ${
+                    className={`px-3.5 py-2 rounded-xl text-xs font-bold uppercase border transition ${
                       settings.graphicsQuality === q.value
-                        ? 'bg-cyan-500/20 border-cyan-400 text-cyan-300'
-                        : 'bg-slate-900 border-slate-700 text-slate-400 hover:border-slate-500'
+                        ? 'bg-[#FFF1DD] border-[#F39A32] text-[#D97706]'
+                        : 'bg-[#F7F9FC] border-[#E1E7EF] text-[#687386] hover:text-[#172033]'
                     }`}
                   >
                     {q.label}
@@ -102,18 +106,18 @@ export const SettingsScreen: React.FC<{ onBack?: () => void }> = ({ onBack }) =>
               </div>
             </div>
 
-            <label className="flex items-center justify-between cursor-pointer pt-3 border-t border-slate-800 gap-4">
+            <label className="flex items-center justify-between cursor-pointer pt-3 border-t border-[#E1E7EF] gap-4">
               <div>
-                <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                  <Gauge className="w-4 h-4 text-cyan-400" />
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#172033]">
+                  <Gauge className="w-4 h-4 text-[#F39A32]" />
                   <span>Auto Performance Scaling</span>
                   {settings.autoPerformance && (
-                    <span className="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/40 text-[10px] font-mono uppercase text-cyan-300">
+                    <span className="px-2 py-0.5 rounded-full bg-[#DCEBFF] text-[10px] font-mono font-bold uppercase text-blue-800">
                       Active: {effectiveQuality}
                     </span>
                   )}
                 </div>
-                <div className="text-xs text-slate-400">
+                <div className="text-xs text-[#687386]">
                   Automatically steps quality down if FPS drops, up to your selected preset
                 </div>
               </div>
@@ -121,51 +125,57 @@ export const SettingsScreen: React.FC<{ onBack?: () => void }> = ({ onBack }) =>
                 type="checkbox"
                 checked={settings.autoPerformance}
                 onChange={(e) => updateSettings({ autoPerformance: e.target.checked })}
-                className="w-5 h-5 accent-cyan-400 shrink-0"
+                className="w-5 h-5 accent-[#F39A32] shrink-0"
               />
             </label>
 
-            <label className="flex items-center justify-between cursor-pointer pt-2 border-t border-slate-800">
+            <label className="flex items-center justify-between cursor-pointer pt-3 border-t border-[#E1E7EF]">
               <div>
-                <div className="text-sm font-semibold text-white">Camera Shake</div>
-                <div className="text-xs text-slate-400">Impact feedback during explosions and hits</div>
+                <div className="text-sm font-semibold text-[#172033]">Camera Shake</div>
+                <div className="text-xs text-[#687386]">
+                  Impact feedback during explosions and hits
+                </div>
               </div>
               <input
                 type="checkbox"
                 checked={settings.cameraShake}
                 onChange={(e) => updateSettings({ cameraShake: e.target.checked })}
-                className="w-5 h-5 accent-cyan-400"
+                className="w-5 h-5 accent-[#F39A32]"
               />
             </label>
           </section>
 
           {/* Save Data */}
-          <section className="glass-panel rounded-2xl p-5 flex items-center justify-between">
+          <section className="rv-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div className="text-sm font-semibold text-white">Reset Campaign & Garage Data</div>
-              <div className="text-xs text-slate-400">Clears credits, upgrades, missions, and custom builds</div>
+              <div className="text-sm font-semibold text-[#172033]">
+                Reset Campaign &amp; Garage Data
+              </div>
+              <div className="text-xs text-[#687386]">
+                Clears credits, upgrades, missions, and custom builds
+              </div>
             </div>
             {!confirmReset ? (
               <button
                 onClick={() => setConfirmReset(true)}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-950/80 border border-red-500/40 text-red-300 hover:bg-red-900/60 text-xs font-bold transition"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-50 border border-red-200 text-red-700 hover:bg-red-100 text-xs font-bold transition shrink-0"
               >
                 <RotateCcw className="w-3.5 h-3.5" /> Reset Save
               </button>
             ) : (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 shrink-0">
                 <button
                   onClick={() => {
                     resetAllProgress();
                     setConfirmReset(false);
                   }}
-                  className="px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold"
+                  className="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold"
                 >
                   Confirm Reset
                 </button>
                 <button
                   onClick={() => setConfirmReset(false)}
-                  className="px-3 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs"
+                  className="px-3 py-2 rounded-xl rv-btn-secondary text-xs font-semibold"
                 >
                   Cancel
                 </button>

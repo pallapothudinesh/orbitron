@@ -31,11 +31,11 @@ const MODE_ICONS: Record<GameModeId, React.ReactNode> = {
 };
 
 const DIFFICULTY_STYLES: Record<string, string> = {
-  Cadet: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40',
-  Pilot: 'bg-sky-500/20 text-sky-300 border-sky-400/40',
-  Veteran: 'bg-purple-500/20 text-purple-300 border-purple-400/40',
-  Commander: 'bg-orange-500/20 text-orange-300 border-orange-400/40',
-  Ace: 'bg-red-500/20 text-red-300 border-red-400/40',
+  Cadet: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  Pilot: 'bg-[#DCEBFF] text-blue-800 border-blue-200',
+  Veteran: 'bg-[#FFF1DD] text-[#D97706] border-[#F39A32]/40',
+  Commander: 'bg-orange-50 text-orange-700 border-orange-200',
+  Ace: 'bg-red-50 text-red-700 border-red-200',
 };
 
 const ModePreviewArtwork: React.FC<{ modeId: GameModeId; accent: string; secondary: string }> = ({
@@ -198,7 +198,7 @@ export const SelectMissionScreen: React.FC = () => {
   const completedModeIds = useGameStore((s) => s.completedModeIds);
   const selectedModeId = useGameStore((s) => s.selectedModeId);
   const startGameMode = useGameStore((s) => s.startGameMode);
-  const setScreen = useGameStore((s) => s.setScreen);
+  const goBackToHub = useGameStore((s) => s.goBackToHub);
   const activeRocketId = useGameStore((s) => s.activeRocketId);
   const savedRockets = useGameStore((s) => s.savedRockets);
   const getActiveRocket = useGameStore((s) => s.getActiveRocket);
@@ -211,35 +211,35 @@ export const SelectMissionScreen: React.FC = () => {
   );
 
   return (
-    <div className="w-full h-full flex flex-col bg-[#040610] overflow-hidden">
+    <div className="w-full h-full flex flex-col bg-[#F7F9FC] text-[#172033] overflow-hidden">
       {/* HEADER */}
-      <header className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-cyan-500/20 bg-slate-950/85 backdrop-blur-md">
+      <header className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-[#E1E7EF] bg-[#FFFFFF]">
         <div className="flex items-center gap-3">
           <button
-            onClick={() => setScreen('menu')}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-400 text-slate-200 text-sm transition"
+            onClick={goBackToHub}
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl rv-btn-secondary text-sm font-semibold"
           >
-            <ArrowLeft className="w-4 h-4" /> Main Menu
+            <ArrowLeft className="w-4 h-4" /> Back
           </button>
           <div>
-            <h1 className="inline-block w-fit font-display text-xl md:text-2xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-purple-400 [filter:drop-shadow(0_0_12px_rgba(0,240,255,0.5))] pr-1">
+            <h1 className="font-display text-xl md:text-2xl font-bold tracking-tight text-[#172033]">
               SELECT YOUR MISSION
             </h1>
-            <p className="text-xs text-slate-400">
-              8 distinct space operations — each loads its own 3D environment, objectives & rules
+            <p className="text-xs text-[#687386]">
+              8 distinct space operations — each loads its own 3D environment, objectives &amp; rules
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass-panel text-xs text-slate-300">
-            <Rocket className="w-3.5 h-3.5 text-cyan-400" />
-            Craft: <span className="text-white font-bold">{activeRocket.name}</span>
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F7F9FC] border border-[#E1E7EF] text-xs text-[#687386]">
+            <Rocket className="w-3.5 h-3.5 text-[#F39A32]" />
+            Craft: <span className="text-[#172033] font-bold">{activeRocket.name}</span>
           </div>
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass-panel text-xs font-bold text-amber-300">
-            <Coins className="w-3.5 h-3.5" /> {coins.toLocaleString()}
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFF1DD] border border-[#F39A32]/35 text-xs font-bold text-[#D97706]">
+            <Coins className="w-3.5 h-3.5 text-[#F39A32]" /> {coins.toLocaleString()}
           </div>
-          <div className="px-3 py-1.5 rounded-lg glass-panel text-xs font-bold text-cyan-300">
+          <div className="px-3 py-1.5 rounded-xl bg-[#DCEBFF] text-xs font-bold text-blue-800">
             Cleared: {completedModeIds.length} / {GAME_MODES.length}
           </div>
         </div>
@@ -247,7 +247,7 @@ export const SelectMissionScreen: React.FC = () => {
 
       {/* 8 GAME MODE CARDS GRID */}
       <div className="flex-1 overflow-y-auto p-5 md:p-6 custom-scrollbar">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {GAME_MODES.map((mode) => {
             const completed = completedModeIds.includes(mode.id);
             const isSelected = selectedModeId === mode.id;
@@ -258,16 +258,10 @@ export const SelectMissionScreen: React.FC = () => {
                 key={mode.id}
                 onMouseEnter={() => setHoveredId(mode.id)}
                 onMouseLeave={() => setHoveredId(null)}
-                className={`group relative rounded-2xl flex flex-col justify-between bg-[#070b1a]/95 border transition-all duration-300 hover:-translate-y-1.5 ${
-                  isSelected
-                    ? 'border-cyan-400/70 shadow-[0_0_26px_rgba(0,240,255,0.22)]'
-                    : 'border-slate-800/90 hover:border-purple-400/60 hover:shadow-[0_12px_32px_rgba(0,240,255,0.16)]'
+                className={`group relative rounded-2xl flex flex-col justify-between rv-card rv-card-hover overflow-hidden ${
+                  isSelected ? 'border-[#F39A32] ring-1 ring-[#F39A32]/35' : ''
                 }`}
-                style={{
-                  boxShadow: isHovered
-                    ? `0 10px 30px ${mode.accentColor}26, inset 0 1px 0 rgba(255,255,255,0.1)`
-                    : undefined,
-                }}
+                data-hovered={isHovered ? 'true' : undefined}
               >
                 <div>
                   <ModePreviewArtwork
@@ -279,33 +273,33 @@ export const SelectMissionScreen: React.FC = () => {
                   <div className="p-4 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded border ${
+                        className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full border ${
                           DIFFICULTY_STYLES[mode.difficulty] || DIFFICULTY_STYLES.Pilot
                         }`}
                       >
                         {mode.difficulty}
                       </span>
                       {completed ? (
-                        <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-300">
+                        <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-700">
                           <CheckCircle2 className="w-3.5 h-3.5" /> CLEARED
                         </span>
                       ) : (
-                        <span className="flex items-center gap-1 text-[11px] font-bold text-amber-300">
-                          <Coins className="w-3 h-3" /> +{mode.rewardCoins}
+                        <span className="flex items-center gap-1 text-[11px] font-bold text-[#D97706]">
+                          <Coins className="w-3 h-3 text-[#F39A32]" /> +{mode.rewardCoins}
                         </span>
                       )}
                     </div>
 
                     <div>
-                      <h2 className="font-display text-base font-black tracking-wide text-white group-hover:text-cyan-300 transition-colors">
+                      <h2 className="font-display text-base font-bold text-[#172033] group-hover:text-[#D97706] transition-colors">
                         {mode.title}
                       </h2>
-                      <div className="text-[11px] font-semibold text-purple-300/90">
+                      <div className="text-[11px] font-medium text-[#687386]">
                         {mode.subtitle}
                       </div>
                     </div>
 
-                    <p className="text-xs text-slate-300 leading-relaxed min-h-[3.2rem]">
+                    <p className="text-xs text-[#687386] leading-relaxed min-h-[3.2rem]">
                       {mode.description}
                     </p>
                   </div>
@@ -314,10 +308,7 @@ export const SelectMissionScreen: React.FC = () => {
                 <div className="px-4 pb-4 pt-1">
                   <button
                     onClick={() => startGameMode(mode.id, false)}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl font-display font-bold text-xs tracking-wider text-slate-950 transition-all shadow-lg group-hover:brightness-110"
-                    style={{
-                      background: `linear-gradient(90deg, ${mode.accentColor}, ${mode.secondaryColor})`,
-                    }}
+                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl font-display font-bold text-xs tracking-wider rv-btn-primary"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" /> PLAY {mode.title}
                   </button>

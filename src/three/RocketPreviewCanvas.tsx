@@ -67,6 +67,8 @@ export interface RocketPreviewCanvasProps {
   environment?: EnvironmentType;
   controlsRef?: React.RefObject<OrbitControlsImpl>;
   quality?: RocketQuality;
+  lightBackdrop?: boolean;
+  transparent?: boolean;
 }
 
 export const RocketPreviewCanvas: React.FC<RocketPreviewCanvasProps> = ({
@@ -77,6 +79,8 @@ export const RocketPreviewCanvas: React.FC<RocketPreviewCanvasProps> = ({
   environment = 'deep_space',
   controlsRef,
   quality,
+  lightBackdrop = false,
+  transparent = false,
 }) => {
   const storedQuality = useGameStore((s) => s.settings.graphicsQuality as RocketQuality);
   const effectiveQuality: RocketQuality = quality ?? storedQuality ?? 'high';
@@ -89,41 +93,69 @@ export const RocketPreviewCanvas: React.FC<RocketPreviewCanvasProps> = ({
     <Canvas
       shadows={effectiveQuality !== 'low'}
       dpr={dpr}
-      camera={{ position: [4.2, 2.2, 5.2], fov: 44 }}
+      camera={{ position: lightBackdrop && !interactive ? [4.6, 1.8, 5.4] : [4.2, 2.2, 5.2], fov: 44 }}
       gl={{
+        alpha: transparent || (lightBackdrop && !interactive),
         antialias: effectiveQuality !== 'low',
         powerPreference: 'high-performance',
         toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: 1.08,
+        toneMappingExposure: lightBackdrop ? 1.12 : 1.08,
       }}
       className="w-full h-full"
     >
-      <StudioEnvironmentLightRig intensity={interactive ? 1.15 : 0.78} />
+      <StudioEnvironmentLightRig intensity={lightBackdrop ? 1.25 : interactive ? 1.15 : 0.78} />
       {interactive ? (
         <>
-          <color attach="background" args={['#040814']} />
-          <fog attach="fog" args={['#040814', 28, 95]} />
-          <ambientLight intensity={0.26} color="#475569" />
-          <hemisphereLight args={['#1e3a5f', '#1c1008', 0.42]} />
-          <directionalLight
-            position={[6, 8, 6]}
-            intensity={2.45}
-            color="#e2f1ff"
-            castShadow={effectiveQuality !== 'low'}
-            shadow-mapSize-width={effectiveQuality === 'high' ? 1024 : 512}
-            shadow-mapSize-height={effectiveQuality === 'high' ? 1024 : 512}
-            shadow-bias={-0.0004}
-          />
-          {/* Dual Cyan & Warm-Amber Rim Lighting */}
-          <directionalLight position={[-7, 3.8, -5.5]} intensity={1.75} color="#22d3ee" />
-          <directionalLight position={[5.8, -3.2, -6.5]} intensity={1.65} color="#ff8a2b" />
-          {effectiveQuality !== 'low' && (
+          {lightBackdrop ? (
             <>
-              <pointLight position={[1.5, 4.2, 3.2]} intensity={1.15} distance={16} color="#7dd3fc" />
-              <pointLight position={[-2.5, -2.8, 2.2]} intensity={0.85} distance={14} color="#fb923c" />
+              <color attach="background" args={['#F1F4F8']} />
+              <fog attach="fog" args={['#F1F4F8', 22, 65]} />
+              <ambientLight intensity={0.55} color="#ffffff" />
+              <hemisphereLight args={['#eef6ff', '#cbd5e1', 0.85]} />
+              <directionalLight
+                position={[6, 9, 7]}
+                intensity={2.35}
+                color="#fffaf0"
+                castShadow={effectiveQuality !== 'low'}
+                shadow-mapSize-width={effectiveQuality === 'high' ? 1024 : 512}
+                shadow-mapSize-height={effectiveQuality === 'high' ? 1024 : 512}
+                shadow-bias={-0.0004}
+              />
+              <directionalLight position={[-6.5, 4, -4.5]} intensity={1.25} color="#93c5fd" />
+              <directionalLight position={[5.5, -2.5, -6]} intensity={1.05} color="#f59e0b" />
+              <gridHelper args={[24, 24, '#cbd5e1', '#e2e8f0']} position={[0, -2.1, 0]} />
+              <mesh position={[0, -2.12, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+                <ringGeometry args={[1.6, 4.4, 64]} />
+                <meshStandardMaterial color="#e2e8f0" roughness={0.6} metalness={0.25} transparent opacity={0.55} />
+              </mesh>
+            </>
+          ) : (
+            <>
+              <color attach="background" args={['#040814']} />
+              <fog attach="fog" args={['#040814', 28, 95]} />
+              <ambientLight intensity={0.26} color="#475569" />
+              <hemisphereLight args={['#1e3a5f', '#1c1008', 0.42]} />
+              <directionalLight
+                position={[6, 8, 6]}
+                intensity={2.45}
+                color="#e2f1ff"
+                castShadow={effectiveQuality !== 'low'}
+                shadow-mapSize-width={effectiveQuality === 'high' ? 1024 : 512}
+                shadow-mapSize-height={effectiveQuality === 'high' ? 1024 : 512}
+                shadow-bias={-0.0004}
+              />
+              {/* Dual Cyan & Warm-Amber Rim Lighting */}
+              <directionalLight position={[-7, 3.8, -5.5]} intensity={1.75} color="#22d3ee" />
+              <directionalLight position={[5.8, -3.2, -6.5]} intensity={1.65} color="#ff8a2b" />
+              {effectiveQuality !== 'low' && (
+                <>
+                  <pointLight position={[1.5, 4.2, 3.2]} intensity={1.15} distance={16} color="#7dd3fc" />
+                  <pointLight position={[-2.5, -2.8, 2.2]} intensity={0.85} distance={14} color="#fb923c" />
+                </>
+              )}
+              <Stars radius={80} depth={40} count={starCount} factor={3.2} saturation={0.35} fade speed={0.8} />
             </>
           )}
-          <Stars radius={80} depth={40} count={starCount} factor={3.2} saturation={0.35} fade speed={0.8} />
           <ShowcaseRig rocket={rocket} boosting={boosting} quality={effectiveQuality} />
           <OrbitControls
             ref={controlsRef}
@@ -133,6 +165,15 @@ export const RocketPreviewCanvas: React.FC<RocketPreviewCanvasProps> = ({
             autoRotate={autoRotate}
             autoRotateSpeed={1.4}
           />
+        </>
+      ) : lightBackdrop ? (
+        <>
+          <ambientLight intensity={0.62} color="#ffffff" />
+          <hemisphereLight args={['#eef6ff', '#cbd5e1', 0.85]} />
+          <directionalLight position={[7, 8, 6]} intensity={2.4} color="#fffaf0" />
+          <directionalLight position={[-6, 3.5, -4]} intensity={1.3} color="#93c5fd" />
+          <directionalLight position={[5, -3, -5]} intensity={1.05} color="#f39a32" />
+          <ShowcaseRig rocket={rocket} boosting={false} quality={effectiveQuality} />
         </>
       ) : (
         <>

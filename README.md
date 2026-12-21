@@ -1,31 +1,45 @@
 # ROCKETVERSE
 
-**ROCKETVERSE** is an interactive 3D space shooter, aerospace customization lab, and real-time online multiplayer game built with React, Three.js, React Three Fiber, TypeScript, Tailwind CSS, Zustand, and Node.js WebSockets (`ws`).
+**ROCKETVERSE** is an interactive 3D space shooter, aerospace customization lab, real-time online multiplayer game, and NASA 3D Space Explorer built with React, Three.js, React Three Fiber, TypeScript, Tailwind CSS, Zustand, and Node.js WebSockets (`ws`).
+
+---
+
+## Showcase Gallery & Video
+
+- **Gameplay Tour Video (`MP4`):** [Watch Rocketverse Tour Video](docs/media/rocketverse-tour.mp4)
+
+| Aerospace Landing Page | Interactive 3D Customization Studio |
+|---|---|
+| ![Hero Landing Page](docs/media/hero-landing.png) | ![3D Rocket Customization Studio](docs/media/customization-studio.png) |
+
+| Mission Selection | Space Explorer (NASA Saturn V GLB) | Space Explorer (James Webb GLB) |
+|---|---|---|
+| ![Choose Your Mission](docs/media/game-modes.png) | ![Saturn V Explorer](docs/media/space-explorer-saturn-v.png) | ![JWST Explorer](docs/media/space-explorer-jwst.png) |
 
 ---
 
 ## Features
 
+- **White Aerospace Gaming Website & Scrollable Landing Page**
+  - Clean light-mode UI (`#FFFFFF`, `#F7F9FC`, `#172033`, `#F39A32`, `#E1E7EF`) with sticky navigation bar, live viewport-gated 3D rocket showcase hero, 6/8 mission mode cards, inline 3D customization dashboard, live WebSocket multiplayer hub, how-to-play flight reference, and footer dialogs.
+- **NASA & Aerospace Space Explorer (`SPACE EXPLORER`)**
+  - Interactive two-column exhibition across **10 categories** (`Rockets`, `Spacecraft`, `Space Capsules`, `Space Shuttles`, `Space Stations`, `Satellites`, `Space Telescopes`, `Space Probes`, `Space Landers`, `Space Rovers`) and **8 filter chips** + search bar covering **61 real-world aerospace vehicles**.
+  - Includes **20 official NASA 3D Resources `.glb` models** (`public/models/`) alongside clearly labeled research-based 3D PBR reconstructions, interactive component highlighting, Exploded View, labels, fullscreen inspection, and verified NASA/Wikimedia reference photographs (`public/photos/`).
 - **Ultra-Realistic 3D Rocket & Customization Lab**
-  - Detailed multi-section aerospace spacecraft with machined panel/rivet textures, carbon weave, clearcoat canopy, vectoring engine nozzles, animated exhaust plumes, particle trails, and optional energy shield aura.
-  - Real-time 3D **Rocket Customization Lab** (`OrbitControls`, zoom, auto-rotate, afterburner preview) supporting body shapes (`sleek`, `military`, `futuristic`, `heavy`), lengths (`short`, `standard`, `long`), materials (`metallic`, `matte`, `chrome`, `carbon`), colors + custom hex pickers, 5 engine systems, 4 wing geometries, 3 nose cones, 4 weapon systems (`laser`, `dual_laser`, `plasma`, `energy_blaster`), and exhaust effects.
-  - **Rocket Garage** and **Upgrades** screen (7 upgrade tracks: Rocket Speed, Engine Power, Shield Strength, Shooting Speed, Weapon Damage, Energy Capacity, Rocket Health) persisted in `localStorage`.
+  - Multi-section metallic rocket customization (`OrbitControls`, zoom, auto-rotate, afterburner preview) supporting body shapes, lengths, materials, preset liveries & custom color pickers, 5 engine systems, 4 wing geometries, 3 nose cones, 4 weapon systems, and shield/hull upgrades persisted in `localStorage`.
 - **8 Playable Game Modes (`SELECT YOUR MISSION`)**
   1. **Galaxy War** — Escalating enemy fleet waves (`fighter`, `interceptor`, `heavy`) in Deep Space.
-  2. **Asteroid Survival** — Timed endurance run through a dense storm of 6 irregular cratered asteroid categories with tumbling rock fragmentation.
-  3. **Planet Explorer** — Chart orbital warp survey beacons and mine planetary resource crystals around a cratered ringed world.
+  2. **Asteroid Survival** — Endurance run through irregular cratered asteroid categories with tumbling fragmentation.
+  3. **Planet Explorer** — Chart orbital warp survey beacons and mine planetary resource crystals.
   4. **Nebula Adventure** — Navigate ionized plasma barriers and harvest nebula energy cores.
   5. **Boss Battle** — Multi-phase encounter against the **Leviathan Dreadnought**.
   6. **Space Station Defence** — Defend Aegis Orbital Station across siege waves.
-  7. **Cockpit Simulator** — First-person 3D aerospace cockpit interior (charcoal/bronze canopy struts, MFD screens, responsive HOTAS flight stick & throttles) with Solar Flare tactical HUD (`TAC-RADAR`, artificial horizon, target-lock reticle, velocity readout).
-  8. **Space Racing** — Race against 3 AI starfighters through 12 holographic checkpoint gates.
+  7. **Cockpit Simulator** — First-person 3D aerospace cockpit interior with Solar Flare tactical HUD (`TAC-RADAR`, artificial horizon, target-lock reticle, velocity readout).
+  8. **Space Racing** — Race against AI starfighters through holographic checkpoint gates.
 - **Real-Time Online Multiplayer (`MULTIPLAYER`)**
-  - Authoritative Node.js WebSocket server (`server/index.ts`, `RoomManager.ts`, `GameSimulation.ts`, `ProfileStore.ts`) running a 30Hz physics/combat loop and 20Hz snapshot broadcast.
-  - Create private/public rooms (2–8 players, mode, map, difficulty, friendly fire), generate 6-character invite codes, browse public rooms, send friend/player invites, inspect squad rockets in a 3D lobby, chat & send quick tactical messages, and switch between Third-Person and First-Person Cockpit mid-match.
-- **Cosmic Templates Gallery (`COSMIC TEMPLATES`)**
-  - 7 selectable UI visual themes (`CELESTIAL SWALLOWS`, `CELESTIAL EMBLEM`, `ANCIENT COSMOS`, `SOLAR ORNAMENT`, `GALACTIC MONOCHROME`, `COSMIC ENGRAVING`, `MODERN CELESTIAL`) with full-screen previews, instant Apply/Restore, and `localStorage` persistence.
+  - Authoritative Node.js WebSocket server (`server/index.ts`, `RoomManager.ts`, `GameSimulation.ts`, `ProfileStore.ts`) supporting private/public rooms (2–8 players), 6-character invite codes, 3D lobby rocket inspection, chat, and Third-Person / First-Person Cockpit camera toggling.
 - **Performance & Graphics Settings**
-  - `Low` / `Medium` / `High` graphics presets plus `Auto Performance` scaling, `InstancedMesh` pools, fixed-timestep simulation, procedural Web Audio SFX/music synthesizer, and a development-only performance monitor (`import.meta.env.DEV`).
+  - `Low` / `Medium` / `High` graphics presets plus `Auto Performance` scaling, `InstancedMesh` pools, procedural Web Audio SFX/music synthesizer, and development performance telemetry.
 
 ---
 
@@ -33,7 +47,7 @@
 
 - **Frontend**: React 18, TypeScript, Vite 5, Tailwind CSS, Zustand, Lucide Icons
 - **3D Rendering**: Three.js (`0.169`), `@react-three/fiber`, `@react-three/drei`
-- **Multiplayer Backend**: Node.js (`>=22` / `v26` native TypeScript execution), `ws` WebSocket server
+- **Multiplayer Backend**: Node.js, `ws` WebSocket server
 - **Audio**: Procedural Web Audio API (`src/audio/AudioManager.ts`)
 
 ---
@@ -88,11 +102,3 @@ npm run preview
 - `Shift`: Afterburner Boost
 - `C` (Multiplayer): Toggle Third-Person / First-Person Cockpit View
 - `Esc`: Pause / Match Menu
-
----
-
-## Development & Contributing
-
-1. Fork or branch from `main`.
-2. Run `npm run build` (`tsc -b && vite build`) to verify TypeScript and bundle integrity before submitting changes.
-3. Keep `server/data/` and `.env*` files excluded from version control.

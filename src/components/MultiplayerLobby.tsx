@@ -108,7 +108,7 @@ export const MultiplayerLobby: React.FC = () => {
 
   if (!currentRoom) {
     return (
-      <div className="w-full h-full flex items-center justify-center bg-[#040610] p-6">
+      <div className="w-full h-full flex items-center justify-center rv-light-scope bg-[#F7F9FC] p-6">
         <div className="glass-panel rounded-2xl p-8 max-w-md w-full text-center space-y-4">
           <div className="font-display text-lg font-bold text-cyan-300">NO ACTIVE LOBBY</div>
           <p className="text-xs text-slate-400">
@@ -154,7 +154,7 @@ export const MultiplayerLobby: React.FC = () => {
   };
 
   return (
-    <div className="relative w-full h-full overflow-y-auto custom-scrollbar bg-[#040610] text-slate-100 p-4 md:p-6">
+    <div className="relative w-full h-full overflow-y-auto custom-scrollbar rv-light-scope bg-[#F7F9FC] text-[#172033] p-4 md:p-6">
       <div className="max-w-7xl mx-auto space-y-4">
         {/* TOP LOBBY HEADER */}
         <div className="flex flex-wrap items-center justify-between gap-4 glass-panel rounded-2xl p-4">
@@ -294,6 +294,7 @@ export const MultiplayerLobby: React.FC = () => {
                 rocket={inspectedPlayer?.rocketConfig ?? activeRocket}
                 environment={currentRoom.config.environment}
                 interactive
+                lightBackdrop
               />
               {inspectedPlayer && (
                 <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-950/75 backdrop-blur-md border border-slate-800 text-[11px]">

@@ -1,10 +1,9 @@
 /// <reference types="vite/client" />
 import React, { Suspense, useEffect, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { CosmicBackdropLayer } from './components/CosmicBackdropLayer';
-import { CosmicTemplatesScreen } from './components/CosmicTemplatesScreen';
 import { CustomizationLab } from './components/CustomizationLab';
 import { GameHud } from './components/GameHud';
+import { LandingPage } from './components/LandingPage';
 import { MainMenu } from './components/MainMenu';
 import { MultiplayerHud } from './components/MultiplayerHud';
 import { MultiplayerLobby } from './components/MultiplayerLobby';
@@ -12,6 +11,7 @@ import { MultiplayerMenu } from './components/MultiplayerMenu';
 import { RocketGarage } from './components/RocketGarage';
 import { SelectMissionScreen } from './components/SelectMissionScreen';
 import { SettingsScreen } from './components/SettingsScreen';
+import { SpaceExplorerScreen } from './components/SpaceExplorerScreen';
 import { UpgradesScreen } from './components/UpgradesScreen';
 import { useGameStore } from './store/useGameStore';
 import { useMultiplayerStore } from './store/useMultiplayerStore';
@@ -125,38 +125,26 @@ const AutoPerformanceController: React.FC = () => {
 
 export const App: React.FC = () => {
   const screen = useGameStore((s) => s.screen);
-  const activeTemplateId = useGameStore((s) => s.activeTemplateId);
   const effectiveQuality = useGameStore((s) => s.effectiveQuality);
   const inMultiplayerMatch = useMultiplayerStore((s) => s.inMultiplayerMatch);
-
-  const showCosmicTheme = screen !== 'playing' && activeTemplateId !== null;
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (showCosmicTheme && activeTemplateId) {
-      root.dataset.cosmicTemplate = activeTemplateId;
-    } else {
-      delete root.dataset.cosmicTemplate;
-    }
-    return () => {
-      delete root.dataset.cosmicTemplate;
-    };
-  }, [showCosmicTheme, activeTemplateId]);
 
   const canvasDpr: number | [number, number] =
     effectiveQuality === 'low' ? 1 : effectiveQuality === 'medium' ? [1, 1.5] : [1, 2];
   const canvasShadows: boolean | 'basic' =
     effectiveQuality === 'low' ? false : effectiveQuality === 'medium' ? 'basic' : true;
 
+  const rootContainerClass =
+    screen === 'home'
+      ? 'min-h-screen w-full overflow-x-hidden bg-[#FFFFFF] text-[#172033]'
+      : screen === 'playing'
+      ? 'w-screen h-screen overflow-hidden bg-[#040610] text-slate-100'
+      : 'w-screen h-screen overflow-hidden bg-[#F7F9FC] text-[#172033]';
+
   return (
-    <div
-      className={`w-screen h-screen overflow-hidden ${
-        showCosmicTheme ? 'bg-[var(--ct-bg)] text-[var(--ct-fg)]' : 'bg-[#040610] text-slate-100'
-      }`}
-    >
-      {showCosmicTheme && <CosmicBackdropLayer />}
+    <div className={rootContainerClass}>
+      {screen === 'home' && <LandingPage />}
       {screen === 'menu' && <MainMenu />}
-      {screen === 'templates' && <CosmicTemplatesScreen />}
+      {screen === 'explorer' && <SpaceExplorerScreen />}
       {screen === 'multiplayer' && <MultiplayerMenu />}
       {screen === 'lobby' && <MultiplayerLobby />}
       {screen === 'lab' && <CustomizationLab />}

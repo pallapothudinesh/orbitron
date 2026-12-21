@@ -1,0 +1,226 @@
+{
+  "saturn-v": {
+    "localPath": "/photos/saturn-v.jpg",
+    "nasaId": "624109main_1969-05-20-2_full",
+    "title": "Apollo 11 Rollout",
+    "credit": "KSC / NASA (624109main_1969-05-20-2_full)",
+    "date": "1969-05-20"
+  },
+  "falcon-9": {
+    "localPath": "/photos/falcon-9.jpg",
+    "nasaId": "NHQ201903020004",
+    "title": "SpaceX Demo-1 Launch",
+    "credit": "HQ / NASA (NHQ201903020004)",
+    "date": "2019-03-02"
+  },
+  "sls": {
+    "localPath": "/photos/sls.jpg",
+    "nasaId": "KSC-20220816-PH-KLS01_0091",
+    "title": "Artemis I Launch Rollout",
+    "credit": "KSC / NASA (KSC-20220816-PH-KLS01_0091)",
+    "date": "2022-08-16"
+  },
+  "starship": {
+    "localPath": "/photos/starship.jpg",
+    "nasaId": "Wikimedia Commons",
+    "title": "Boca Fuego! The Raptor Engine Test on the SpaceX Starship SN4 (49861436766).jpg",
+    "credit": "Steve Jurvetson from Los Altos, USA (Wikimedia Commons)",
+    "date": "2020-05-05"
+  },
+  "space-shuttle": {
+    "localPath": "/photos/space-shuttle.jpg",
+    "nasaId": "KSC-97pc159",
+    "title": "KENNEDY SPACE CENTER, FLA. -  The rising sun and some scattered clouds provide a picturesque backdrop for the Space Shuttle Discovery as it travels along the crawlerway toward Launch Pad 39A in preparation for the STS-82 mission.  The Shuttle is on a Mobile Launcher Platform, and the entire assemblage is being carried by a large, tracked vehicle called the crawler transporter.  A seven-member crew will perform the second servicing of the orbiting Hubble Space Telescope (HST) during the 10-day STS-82 flight, whcih is targeted for a Feb. 11 liftoff.",
+    "credit": "KSC / NASA (KSC-97pc159)",
+    "date": "1997-01-17"
+  },
+  "ariane-5": {
+    "localPath": "/photos/ariane-5.jpg",
+    "nasaId": "NHQ202112230020",
+    "title": "Ariane 5 with James Webb Space Telescope Prelaunch",
+    "credit": "HQ / NASA (NHQ202112230020)",
+    "date": "2021-12-23"
+  },
+  "atlas-v": {
+    "localPath": "/photos/atlas-v.jpg",
+    "nasaId": "KSC-20170222-PH_JBS01_0005",
+    "title": "OA-7 Atlas V Booster Lift to Vertical on Stand (LVOS)",
+    "credit": "KSC / NASA (KSC-20170222-PH_JBS01_0005)",
+    "date": "2017-02-22"
+  },
+  "soyuz": {
+    "localPath": "/photos/soyuz.jpg",
+    "nasaId": "201303260026HQ",
+    "title": "Expedition 35 Soyuz Rollout",
+    "credit": "HQ / NASA (201303260026HQ)",
+    "date": "2013-03-26"
+  },
+  "apollo-cm": {
+    "localPath": "/photos/apollo-cm.jpg",
+    "nasaId": "S69-40758",
+    "title": "Apollo XI Command Module (CM) - Mobile Quarantine Facility (MQF) - U.S.S. Hornet",
+    "credit": "JSC / NASA (S69-40758)",
+    "date": "1969-07-24"
+  },
+  "orion": {
+    "localPath": "/photos/orion.jpg",
+    "nasaId": "KSC-20200810-PH-FMX01_0023",
+    "title": "Orion Spacecraft Adapter (SA) Cone Install",
+    "credit": "KSC / NASA (KSC-20200810-PH-FMX01_0023)",
+    "date": "2020-08-10"
+  },
+  "iss": {
+    "localPath": "/photos/iss.jpg",
+    "nasaId": "iss056e201248",
+    "title": "iss056e201248",
+    "credit": "JSC / NASA (iss056e201248)",
+    "date": "2018-10-04"
+  },
+  "dragon": {
+    "localPath": "/photos/dragon.jpg",
+    "nasaId": "iss073e0505071",
+    "title": "The SpaceX Dragon crew spacecraft approaches the International Space Station",
+    "credit": "JSC / NASA (iss073e0505071)",
+    "date": "2025-08-02"
+  },
+  "hubble": {
+    "localPath": "/photos/hubble.jpg",
+    "nasaId": "s125e006948",
+    "title": "Hubble Space Telescope (HST) during rendezvous with STS-125 Shuttle Atlantis",
+    "credit": "JSC / NASA (s125e006948)",
+    "date": "2009-05-13"
+  },
+  "jwst": {
+    "localPath": "/photos/jwst.jpg",
+    "nasaId": "GSFC_20171208_Archive_e000119",
+    "title": "Lights Out on the James Webb Space Telescope",
+    "credit": "GSFC / NASA (GSFC_20171208_Archive_e000119)",
+    "date": "2017-12-08"
+  },
+  "voyager": {
+    "localPath": "/photos/voyager.jpg",
+    "nasaId": "Wikimedia Commons",
+    "title": "Voyager Proof Test Model and Cleanroom PIA21476.jpg",
+    "credit": "NASA/JPL (Wikimedia Commons)",
+    "date": "1977-01-12"
+  },
+  "perseverance": {
+    "localPath": "/photos/perseverance.jpg",
+    "nasaId": "PIA25681",
+    "title": "Perseverance's Three Forks Sample Depot Selfie",
+    "credit": "JPL / NASA (PIA25681)",
+    "date": "2023-01-24"
+  },
+  "curiosity": {
+    "localPath": "/photos/curiosity.jpg",
+    "nasaId": "PIA19808",
+    "title": "Looking Up at Mars Rover Curiosity in Buckskin Selfie",
+    "credit": "JPL / NASA (PIA19808)",
+    "date": "2015-08-19"
+  },
+  "starliner": {
+    "localPath": "/photos/starliner.jpg",
+    "nasaId": "KSC-20220504-PH-FMX01_0027",
+    "title": "Boeing's CST-100 Starliner for OFT-2 Lift and Mate",
+    "credit": "KSC / NASA (KSC-20220504-PH-FMX01_0027)",
+    "date": "2022-05-04"
+  },
+  "kepler": {
+    "localPath": "/photos/kepler.jpg",
+    "nasaId": "KSC-2009-1432",
+    "title": "KSC-2009-1432",
+    "credit": "KSC / NASA (KSC-2009-1432)",
+    "date": "2009-01-30"
+  },
+  "insight": {
+    "localPath": "/photos/insight.jpg",
+    "nasaId": "PIA22876",
+    "title": "InSight's First Selfie",
+    "credit": "JPL / NASA (PIA22876)",
+    "date": "2018-12-11"
+  },
+  "viking": {
+    "localPath": "/photos/viking.jpg",
+    "nasaId": "PIA00565",
+    "title": "Viking Lander 1 U.S. Flag on Mars Surface",
+    "credit": "JPL / NASA (PIA00565)",
+    "date": "1997-02-28"
+  },
+  "phoenix": {
+    "localPath": "/photos/phoenix.jpg",
+    "nasaId": "PIA10701",
+    "title": "Color Image of Phoenix Lander on Mars Surface",
+    "credit": "JPL / NASA (PIA10701)",
+    "date": "2008-05-27"
+  },
+  "sojourner": {
+    "localPath": "/photos/sojourner.jpg",
+    "nasaId": "PIA11431",
+    "title": "Size Comparison: Three Generations of Mars Rovers",
+    "credit": "JPL / NASA (PIA11431)",
+    "date": "2008-11-19"
+  },
+  "spirit": {
+    "localPath": "/photos/spirit.jpg",
+    "nasaId": "PIA05040",
+    "title": "Spirit Stretches Out",
+    "credit": "JPL / NASA (PIA05040)",
+    "date": "2004-01-10"
+  },
+  "opportunity": {
+    "localPath": "/photos/opportunity.jpg",
+    "nasaId": "PIA20285",
+    "title": "Mars Rover Opportunity at Rock Abrasion Target Potts",
+    "credit": "JPL / NASA (PIA20285)",
+    "date": "2016-01-25"
+  },
+  "sentinel-6": {
+    "localPath": "/photos/sentinel-6.jpg",
+    "nasaId": "KSC-20250925-PH-USF01_0001",
+    "title": "Sentinel-6B Spacecraft Mated to Work Stand",
+    "credit": "KSC / NASA (KSC-20250925-PH-USF01_0001)",
+    "date": "2025-09-25"
+  },
+  "falcon-heavy": {
+    "localPath": "/photos/falcon-heavy.jpg",
+    "nasaId": "KSC-20190624-PH_KLS01_0022",
+    "title": "STP-2 Launch",
+    "credit": "KSC / NASA (KSC-20190624-PH_KLS01_0022)",
+    "date": "2019-06-24"
+  },
+  "cygnus": {
+    "localPath": "/photos/cygnus.jpg",
+    "nasaId": "iss037e006313",
+    "title": "Cygnus and  Canadarm2.",
+    "credit": "JSC / NASA (iss037e006313)",
+    "date": "2013-10-05"
+  },
+  "htv": {
+    "localPath": "/photos/htv.jpg",
+    "nasaId": "iss057e059221",
+    "title": "HSRC and HTV-7 Unberthing",
+    "credit": "JSC / NASA (iss057e059221)",
+    "date": "2018-11-07"
+  },
+  "srb": {
+    "localPath": "/photos/srb.jpg",
+    "nasaId": "9906482",
+    "title": "Benefit from NASA",
+    "credit": "MSFC / NASA (9906482)",
+    "date": "1999-01-01"
+  },
+  "black-brant": {
+    "localPath": "/photos/black-brant.jpg",
+    "nasaId": "GSFC_20171208_Archive_e000579",
+    "title": "Space Technology Demo at NASA Wallops",
+    "credit": "GSFC / NASA (GSFC_20171208_Archive_e000579)",
+    "date": "2017-12-08"
+  },
+  "new-shepard": {
+    "localPath": "/photos/new-shepard.jpg",
+    "nasaId": "KSC-2012-5908",
+    "title": "KSC-2012-5908",
+    "credit": "KSC / NASA (KSC-2012-5908)",
+    "date": "2012-10-19"
+  }
+}

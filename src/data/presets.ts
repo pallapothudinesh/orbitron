@@ -8,13 +8,15 @@ import {
 } from '../types/game';
 
 export const ROCKET_COLOR_PRESETS: Array<{ name: string; hex: string; accent: string }> = [
-  { name: 'Red', hex: '#dc2626', accent: '#ff8a00' },
-  { name: 'Blue', hex: '#0ea5e9', accent: '#00f0ff' },
+  { name: 'Crimson Red', hex: '#dc2626', accent: '#ff8a00' },
+  { name: 'Arctic Blue', hex: '#0ea5e9', accent: '#00f0ff' },
+  { name: 'Solar Orange', hex: '#ea580c', accent: '#ffe0a0' },
+  { name: 'Emerald Green', hex: '#10b981', accent: '#6ee7b7' },
+  { name: 'Metallic Silver', hex: '#94a3b8', accent: '#38bdf8' },
+  { name: 'Cosmic Purple', hex: '#7c3aed', accent: '#f472b6' },
   { name: 'Black', hex: '#1e293b', accent: '#a855f7' },
   { name: 'White', hex: '#e2e8f0', accent: '#00f0ff' },
-  { name: 'Silver', hex: '#94a3b8', accent: '#38bdf8' },
   { name: 'Gold', hex: '#eab308', accent: '#fef08a' },
-  { name: 'Purple', hex: '#7c3aed', accent: '#f472b6' },
 ];
 
 export const DEFAULT_CUSTOM_ROCKET: RocketConfig = {

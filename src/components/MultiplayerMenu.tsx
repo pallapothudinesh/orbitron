@@ -57,6 +57,7 @@ const ENVIRONMENTS: EnvironmentType[] = [
 
 export const MultiplayerMenu: React.FC = () => {
   const setScreen = useGameStore((s) => s.setScreen);
+  const goBackToHub = useGameStore((s) => s.goBackToHub);
   const activeRocket = useGameStore((s) => s.getActiveRocket());
 
   const connectionStatus = useMultiplayerStore((s) => s.connectionStatus);
@@ -176,16 +177,16 @@ export const MultiplayerMenu: React.FC = () => {
   const otherPlayers = onlinePlayers.filter((p) => p.playerId !== playerId);
 
   return (
-    <div className="relative w-full h-full overflow-y-auto custom-scrollbar bg-[#040610] text-slate-100 p-4 md:p-8">
+    <div className="relative w-full h-full overflow-y-auto custom-scrollbar rv-light-scope bg-[#F7F9FC] text-[#172033] p-4 md:p-8">
       <div className="max-w-7xl mx-auto space-y-5">
         {/* TOP HEADER */}
         <div className="flex flex-wrap items-center justify-between gap-4 glass-panel rounded-2xl p-4 md:p-5">
           <div className="flex items-center gap-3">
             <button
-              onClick={() => setScreen('menu')}
+              onClick={goBackToHub}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-400 text-xs font-display font-bold text-slate-200 transition"
             >
-              <ArrowLeft className="w-4 h-4" /> MENU
+              <ArrowLeft className="w-4 h-4" /> BACK
             </button>
             <div>
               <h1 className="font-display text-xl md:text-2xl font-black tracking-wider text-cyan-300 neon-text-blue">

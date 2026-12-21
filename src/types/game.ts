@@ -115,7 +115,9 @@ export interface GameSettings {
 }
 
 export type ScreenView =
+  | 'home'
   | 'menu'
+  | 'explorer'
   | 'playing'
   | 'multiplayer'
   | 'lobby'
@@ -123,22 +125,7 @@ export type ScreenView =
   | 'garage'
   | 'upgrades'
   | 'missions'
-  | 'templates'
   | 'settings';
-
-export type CosmicTemplateId =
-  | 'celestial_swallows'
-  | 'celestial_emblem'
-  | 'ancient_cosmos'
-  | 'solar_ornament'
-  | 'galactic_monochrome'
-  | 'cosmic_engraving'
-  | 'modern_celestial';
-
-export type CosmicTemplateCategory =
-  | 'Vintage Astronomical'
-  | 'Solar & Geometric'
-  | 'Minimal Monochrome';
 
 export type PlayPhase = 'briefing' | 'active' | 'paused' | 'victory' | 'gameover';
 
