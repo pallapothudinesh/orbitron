@@ -8,13 +8,47 @@
 
 - **Gameplay Tour Video (`MP4`):** [Watch Rocketverse Tour Video](docs/media/rocketverse-tour.mp4)
 
-| Aerospace Landing Page | Interactive 3D Customization Studio |
-|---|---|
-| ![Hero Landing Page](docs/media/hero-landing.png) | ![3D Rocket Customization Studio](docs/media/customization-studio.png) |
+## Aerospace Landing Page
 
-| Mission Selection | Space Explorer (NASA Saturn V GLB) | Space Explorer (James Webb GLB) |
-|---|---|---|
-| ![Choose Your Mission](docs/media/game-modes.png) | ![Saturn V Explorer](docs/media/space-explorer-saturn-v.png) | ![JWST Explorer](docs/media/space-explorer-jwst.png) |
+White-theme aerospace landing page featuring the sticky navigation bar, hero overview, quick-launch actions, and live 3D Vanguard X-1 rocket preview.
+
+![Aerospace Landing Page](screenshots/aerospace-landing-page.png)
+
+## Interactive 3D Customization Studio
+
+Inline 3D rocket hangar (`BUILD YOUR LEGEND`) with live OrbitControls preview, livery presets, custom colors, engines, wings, nose cones, weapons, and hull/shield stats.
+
+![Interactive 3D Customization Studio](screenshots/rocket-customization.png)
+
+## Mission Selection
+
+Selectable game mode cards (`CHOOSE YOUR MISSION`) with mission thumbnails, difficulty/reward badges, and instant launch controls.
+
+![Mission Selection](screenshots/mission-selection.png)
+
+## Space Explorer – Saturn V
+
+Interactive Space Explorer showcasing the official NASA Saturn V `.glb` 3D model, category navigation, Apollo 11 reference photograph, and vehicle specifications.
+
+![Space Explorer – Saturn V](screenshots/saturn-v-space-explorer.png)
+
+## Space Explorer – James Webb Space Telescope
+
+Interactive Space Explorer inspecting the official NASA James Webb Space Telescope `.glb` model with its segmented gold primary mirror and multilayer sunshield.
+
+![Space Explorer – James Webb Space Telescope](screenshots/james-webb-space-explorer.png)
+
+## Galaxy War Gameplay
+
+Active 3D deep-space combat wave in Galaxy War with tactical HUD, shields, hull integrity, and weapon targeting.
+
+![Galaxy War Gameplay](screenshots/galaxy-war-gameplay.png)
+
+## Cockpit Simulator
+
+First-person 3D aerospace cockpit interior with Solar Flare tactical HUD, radar, artificial horizon, and velocity telemetry.
+
+![Cockpit Simulator](screenshots/cockpit-simulator.png)
 
 ---
 
