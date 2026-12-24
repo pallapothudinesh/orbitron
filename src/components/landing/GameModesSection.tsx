@@ -54,19 +54,19 @@ const MODE_ICONS: Record<GameModeId, React.ReactNode> = {
 };
 
 const DIFFICULTY_BADGE: Record<GameModeConfig['difficulty'], string> = {
-  Cadet: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  Pilot: 'bg-[#DCEBFF] text-blue-800 border-blue-200',
-  Veteran: 'bg-[#FFF1DD] text-[#D97706] border-[#F39A32]/40',
-  Commander: 'bg-orange-50 text-orange-700 border-orange-200',
-  Ace: 'bg-red-50 text-red-700 border-red-200',
+  Cadet: 'rv-badge-green',
+  Pilot: 'rv-badge-blue',
+  Veteran: 'rv-badge-orange',
+  Commander: 'bg-[#F4A12F]/20 text-[#F4A12F] border-[#F4A12F]/50',
+  Ace: 'bg-red-950/60 text-red-300 border-red-500/40',
 };
 
-/* Realistic dark-space thumbnails preserve outer-space drama inside crisp white cards */
+/* Dark-space thumbnails framed inside glassmorphic ORBITRON cards */
 const ModeThumbnail: React.FC<{ mode: GameModeConfig }> = ({ mode }) => {
   const envName = ENVIRONMENT_META[mode.environment].name;
 
   return (
-    <div className="relative h-44 w-full overflow-hidden rounded-t-2xl bg-[#0f172a]">
+    <div className="relative h-44 w-full overflow-hidden rounded-t-2xl bg-[#0B1220] border-b border-[#293A54]">
       <div
         className="absolute inset-0 opacity-90 transition-transform duration-700 group-hover:scale-110"
         style={{
@@ -189,12 +189,11 @@ const ModeThumbnail: React.FC<{ mode: GameModeConfig }> = ({ mode }) => {
       </svg>
 
       <div className="relative z-10 flex items-center justify-between p-3.5">
-        <span className="text-[10px] font-display font-bold tracking-wider px-2.5 py-1 rounded-md bg-white/90 text-[#172033] uppercase shadow-sm">
+        <span className="text-[10px] font-display font-bold tracking-wider px-2.5 py-1 rounded-md bg-[#0B1220]/90 border border-[#293A54] text-[#F6F8FC] uppercase shadow-sm">
           {envName}
         </span>
         <span
-          className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/92 shadow-sm"
-          style={{ color: '#172033' }}
+          className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#131F33]/92 border border-[#293A54] text-[#F4A12F] shadow-sm"
         >
           {MODE_ICONS[mode.id]}
         </span>
@@ -221,19 +220,19 @@ export const GameModesSection: React.FC<GameModesSectionProps> = ({
   return (
     <section
       id="modes"
-      className="relative scroll-mt-16 w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#F7F9FC] border-t border-[#E1E7EF]"
+      className="relative scroll-mt-16 w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#0E1729] border-t border-[#293A54]"
     >
       <div className="max-w-7xl mx-auto space-y-10">
         {/* Heading & Filter Controls */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2.5">
-            <div className="text-xs font-display font-bold tracking-[0.18em] text-[#D97706] uppercase">
+            <div className="text-xs font-display font-bold tracking-[0.18em] text-[#F4A12F] uppercase">
               Mission Selection
             </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#172033]">
+            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#F6F8FC]">
               CHOOSE YOUR MISSION
             </h2>
-            <p className="text-sm sm:text-base text-[#687386] max-w-2xl">
+            <p className="text-sm sm:text-base text-[#9FB0C7] max-w-2xl">
               Every galaxy has a different challenge. Choose your adventure and launch directly into real-time 3D space.
             </p>
           </div>
@@ -244,8 +243,8 @@ export const GameModesSection: React.FC<GameModesSectionProps> = ({
               onClick={() => setFilter('featured')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition border ${
                 filter === 'featured'
-                  ? 'bg-[#FFF1DD] border-[#F39A32] text-[#D97706]'
-                  : 'bg-[#FFFFFF] border-[#E1E7EF] text-[#687386] hover:text-[#172033]'
+                  ? 'rv-badge-orange'
+                  : 'bg-[#131F33] border-[#293A54] text-[#9FB0C7] hover:text-[#F6F8FC] hover:border-[#2789D8]'
               }`}
             >
               Core 6 Modes
@@ -255,8 +254,8 @@ export const GameModesSection: React.FC<GameModesSectionProps> = ({
               onClick={() => setFilter('all')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition border ${
                 filter === 'all'
-                  ? 'bg-[#FFF1DD] border-[#F39A32] text-[#D97706]'
-                  : 'bg-[#FFFFFF] border-[#E1E7EF] text-[#687386] hover:text-[#172033]'
+                  ? 'rv-badge-orange'
+                  : 'bg-[#131F33] border-[#293A54] text-[#9FB0C7] hover:text-[#F6F8FC] hover:border-[#2789D8]'
               }`}
             >
               All {orderedModes.length} Modes
@@ -264,7 +263,7 @@ export const GameModesSection: React.FC<GameModesSectionProps> = ({
             <button
               type="button"
               onClick={onOpenMissionSelect}
-              className="px-4 py-2 rounded-xl text-xs font-semibold border border-[#E1E7EF] bg-[#FFFFFF] hover:border-[#172033] text-[#172033] transition"
+              className="px-4 py-2 rounded-xl text-xs font-semibold rv-btn-blue"
             >
               Full Tactical View →
             </button>
@@ -296,26 +295,26 @@ export const GameModesSection: React.FC<GameModesSectionProps> = ({
                       </span>
 
                       {isCleared ? (
-                        <span className="flex items-center gap-1 text-xs font-semibold text-emerald-700">
+                        <span className="flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full rv-badge-green">
                           <CheckCircle2 className="w-3.5 h-3.5" /> Cleared
                         </span>
                       ) : (
-                        <span className="flex items-center gap-1 text-xs font-semibold text-[#D97706]">
-                          <Coins className="w-3.5 h-3.5 text-[#F39A32]" /> +{mode.rewardCoins}
+                        <span className="flex items-center gap-1 font-display text-xs font-bold text-[#F4A12F]">
+                          <Coins className="w-3.5 h-3.5 text-[#F4A12F]" /> +{mode.rewardCoins}
                         </span>
                       )}
                     </div>
 
                     <div>
-                      <h3 className="font-display text-lg font-bold text-[#172033] group-hover:text-[#D97706] transition-colors">
+                      <h3 className="font-display text-lg font-bold text-[#F6F8FC] group-hover:text-[#F4A12F] transition-colors">
                         {mode.title}
                       </h3>
-                      <div className="text-xs font-medium text-[#687386]">
+                      <div className="text-xs font-medium text-[#657386]">
                         {mode.subtitle}
                       </div>
                     </div>
 
-                    <p className="text-sm text-[#687386] leading-relaxed min-h-[3.75rem]">
+                    <p className="text-sm text-[#9FB0C7] leading-relaxed min-h-[3.75rem]">
                       {mode.description}
                     </p>
                   </div>
@@ -325,7 +324,7 @@ export const GameModesSection: React.FC<GameModesSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => onPlayMode(mode.id)}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl font-display font-bold text-xs tracking-wider rv-btn-primary"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs tracking-wider rv-btn-primary"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
                     PLAY MODE

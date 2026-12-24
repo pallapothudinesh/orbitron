@@ -32,6 +32,7 @@ import {
 } from '../data/spaceExplorerExtended';
 import { useGameStore } from '../store/useGameStore';
 import { SpaceExplorerScene } from '../three/explorer/SpaceExplorerScene';
+import { OrbitronLogo } from './OrbitronLogo';
 
 function enrichCoreVehicle(v: ExplorerVehicle): ExtendedExplorerVehicle {
   const map: Record<string, { main: MainCategoryId[]; subtype: string; tags: TopFilterId[] }> = {
@@ -178,10 +179,11 @@ export const SpaceExplorerScreen: React.FC = () => {
   const nasaGlbCount = ALL_VEHICLES.filter((v) => v.modelSource === 'nasa_glb').length;
 
   return (
-    <div className="w-full h-full flex flex-col bg-[#FFFFFF] text-[#172033] overflow-hidden">
+    <div className="w-full h-full flex flex-col bg-[#0B1220] text-[#F6F8FC] overflow-hidden">
       {/* TOP HEADER */}
-      <header className="shrink-0 px-4 sm:px-5 py-3 border-b border-[#E1E7EF] bg-[#FFFFFF] flex flex-wrap items-center justify-between gap-2.5">
+      <header className="shrink-0 px-4 sm:px-5 py-3 border-b border-[#293A54] bg-[#0B1220] flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-3">
+          <OrbitronLogo size="sm" />
           <button
             type="button"
             onClick={goBackToHub}
@@ -191,14 +193,14 @@ export const SpaceExplorerScreen: React.FC = () => {
           </button>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#172033]">
-                SPACE EXPLORER
+              <h1 className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#F6F8FC]">
+                ORBITRON SPACE EXPLORER
               </h1>
-              <span className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-[#FFF1DD] border border-[#F39A32]/35 text-[10px] font-bold text-[#D97706] uppercase">
+              <span className="hidden sm:inline-block px-2 py-0.5 rounded-full rv-badge-orange text-[10px] font-bold uppercase">
                 {ALL_VEHICLES.length} Vehicles · {nasaGlbCount} NASA GLBs
               </span>
             </div>
-            <p className="text-[11px] text-[#687386]">
+            <p className="text-[11px] text-[#9FB0C7]">
               Complete Rockets, Spacecraft, Capsules, Shuttles, Stations, Satellites, Telescopes, Probes, Landers &amp; Rovers
             </p>
           </div>
@@ -210,28 +212,28 @@ export const SpaceExplorerScreen: React.FC = () => {
             onClick={() => setShowCategories((c) => !c)}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
               showCategories
-                ? 'bg-[#FFF1DD] border-[#F39A32] text-[#D97706]'
-                : 'bg-[#F7F9FC] border-[#E1E7EF] text-[#172033]'
+                ? 'rv-badge-orange'
+                : 'bg-[#131F33] border-[#293A54] text-[#F6F8FC]'
             }`}
           >
             <Grid className="w-3.5 h-3.5" /> 10 Categories
           </button>
 
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-[#687386] absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-[#657386] absolute left-2.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search rockets, spacecraft and space technology..."
-              className="pl-8 pr-3 py-1.5 rounded-lg bg-[#F7F9FC] border border-[#E1E7EF] focus:border-[#F39A32] focus:bg-[#FFFFFF] focus:outline-none text-xs text-[#172033] w-56 sm:w-72"
+              className="pl-8 pr-3 py-1.5 rounded-lg bg-[#131F33] border border-[#293A54] focus:border-[#2789D8] focus:outline-none text-xs text-[#F6F8FC] w-56 sm:w-72"
             />
           </div>
         </div>
       </header>
 
       {/* 8 TOP FILTER CHIPS */}
-      <div className="shrink-0 px-4 sm:px-5 py-2 border-b border-[#E1E7EF] bg-[#FFFFFF] flex items-center gap-1.5 overflow-x-auto custom-scrollbar">
+      <div className="shrink-0 px-4 sm:px-5 py-2 border-b border-[#293A54] bg-[#0E1729] flex items-center gap-1.5 overflow-x-auto custom-scrollbar">
         {EXPLORER_TOP_FILTERS.map((f) => {
           const active = topFilter === f.id;
           return (
@@ -245,22 +247,22 @@ export const SpaceExplorerScreen: React.FC = () => {
               }}
               className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap border transition ${
                 active
-                  ? 'bg-[#F39A32] border-[#D97706] text-white'
-                  : 'bg-[#F7F9FC] border-[#E1E7EF] text-[#687386] hover:text-[#172033]'
+                  ? 'bg-[#F4A12F] border-[#F4A12F] text-[#0B1220]'
+                  : 'bg-[#131F33] border-[#293A54] text-[#9FB0C7] hover:text-[#F6F8FC] hover:border-[#2789D8]'
               }`}
             >
               {f.label}
             </button>
           );
         })}
-        <span className="ml-auto text-[11px] text-[#687386] whitespace-nowrap pl-2">
-          Showing <strong className="text-[#172033]">{filteredVehicles.length}</strong> models
+        <span className="ml-auto text-[11px] text-[#657386] whitespace-nowrap pl-2">
+          Showing <strong className="font-display text-[#F6F8FC]">{filteredVehicles.length}</strong> models
         </span>
       </div>
 
-      {/* 10 MAIN CATEGORY CARDS (Collapsible white photographic cards) */}
+      {/* 10 MAIN CATEGORY CARDS */}
       {showCategories && (
-        <div className="shrink-0 px-4 sm:px-5 py-2.5 border-b border-[#E1E7EF] bg-[#F7F9FC] overflow-x-auto custom-scrollbar">
+        <div className="shrink-0 px-4 sm:px-5 py-2.5 border-b border-[#293A54] bg-[#0B1220] overflow-x-auto custom-scrollbar">
           <div className="flex items-stretch gap-2.5 min-w-max">
             <button
               type="button"
@@ -271,13 +273,13 @@ export const SpaceExplorerScreen: React.FC = () => {
               }}
               className={`w-28 p-2 rounded-xl border text-left transition flex flex-col justify-between shrink-0 ${
                 selectedMainCat === 'all'
-                  ? 'bg-[#FFF1DD] border-[#F39A32]'
-                  : 'bg-[#FFFFFF] border-[#E1E7EF] hover:border-[#F39A32]/50'
+                  ? 'bg-[#F4A12F]/14 border-[#F4A12F]'
+                  : 'bg-[#131F33] border-[#293A54] hover:border-[#2789D8]'
               }`}
             >
-              <div className="text-[10px] font-bold uppercase text-[#D97706]">View All</div>
-              <div className="font-display text-xs font-bold text-[#172033]">All Classes</div>
-              <div className="text-[10px] text-[#687386]">{ALL_VEHICLES.length} models</div>
+              <div className="text-[10px] font-bold uppercase text-[#F4A12F]">View All</div>
+              <div className="font-display text-xs font-bold text-[#F6F8FC]">All Classes</div>
+              <div className="text-[10px] text-[#657386]">{ALL_VEHICLES.length} models</div>
             </button>
 
             {EXPLORER_MAIN_CATEGORIES.map((cat) => {
@@ -296,20 +298,20 @@ export const SpaceExplorerScreen: React.FC = () => {
                   }}
                   className={`w-44 rounded-xl border overflow-hidden text-left transition flex items-center gap-2 p-1.5 shrink-0 ${
                     active
-                      ? 'bg-[#FFFFFF] border-[#F39A32] ring-1 ring-[#F39A32]/35 shadow-sm'
-                      : 'bg-[#FFFFFF] border-[#E1E7EF] hover:border-[#F39A32]/55'
+                      ? 'bg-[#131F33] border-[#F4A12F] ring-1 ring-[#F4A12F]/40 shadow-sm'
+                      : 'bg-[#131F33] border-[#293A54] hover:border-[#2789D8]'
                   }`}
                 >
                   <img
                     src={cat.thumb}
                     alt={cat.label}
-                    className="w-11 h-11 rounded-lg object-cover shrink-0 bg-[#0f172a]"
+                    className="w-11 h-11 rounded-lg object-cover shrink-0 bg-[#0B1220]"
                   />
                   <div className="min-w-0">
-                    <div className="font-display text-[11px] font-bold text-[#172033] truncate">
+                    <div className="font-display text-[11px] font-bold text-[#F6F8FC] truncate">
                       {cat.label}
                     </div>
-                    <div className="text-[10px] text-[#687386] truncate">{count} models</div>
+                    <div className="text-[10px] text-[#657386] truncate">{count} models</div>
                   </div>
                 </button>
               );
@@ -319,7 +321,7 @@ export const SpaceExplorerScreen: React.FC = () => {
       )}
 
       {/* VEHICLE SELECTOR STRIP */}
-      <div className="shrink-0 px-4 sm:px-5 py-2 border-b border-[#E1E7EF] bg-[#FFFFFF] overflow-x-auto custom-scrollbar">
+      <div className="shrink-0 px-4 sm:px-5 py-2 border-b border-[#293A54] bg-[#0E1729] overflow-x-auto custom-scrollbar">
         <div className="flex items-center gap-2 min-w-max">
           {filteredVehicles.map((item) => {
             const active = item.id === vehicle.id;
@@ -334,26 +336,26 @@ export const SpaceExplorerScreen: React.FC = () => {
                 }}
                 className={`flex items-center gap-2 px-2.5 py-1.5 rounded-xl border text-left transition shrink-0 ${
                   active
-                    ? 'bg-[#FFF1DD] border-[#F39A32] shadow-xs'
-                    : 'bg-[#F7F9FC] border-[#E1E7EF] hover:border-[#CBD5E1]'
+                    ? 'bg-[#F4A12F]/16 border-[#F4A12F]'
+                    : 'bg-[#131F33] border-[#293A54] hover:border-[#2789D8]'
                 }`}
               >
                 <span
                   className={`w-2 h-2 rounded-full shrink-0 ${
-                    isGlb ? 'bg-emerald-500' : 'bg-[#F39A32]'
+                    isGlb ? 'bg-emerald-400' : 'bg-[#F4A12F]'
                   }`}
                 />
-                <div className="text-xs font-bold text-[#172033] whitespace-nowrap">
+                <div className="text-xs font-bold text-[#F6F8FC] whitespace-nowrap">
                   {item.name}
                 </div>
-                <span className="text-[10px] text-[#687386] whitespace-nowrap">
+                <span className="text-[10px] text-[#657386] whitespace-nowrap">
                   {isGlb ? 'GLB' : '3D'}
                 </span>
               </button>
             );
           })}
           {filteredVehicles.length === 0 && (
-            <div className="text-xs text-[#687386] py-1">
+            <div className="text-xs text-[#657386] py-1">
               No models match your current filter or search. Try clearing the search box.
             </div>
           )}
@@ -365,7 +367,7 @@ export const SpaceExplorerScreen: React.FC = () => {
         {/* LEFT: Interactive 3D Stage */}
         <div
           ref={viewerRef}
-          className="relative lg:w-[58%] h-[44vh] lg:h-full bg-[#F1F4F8] border-b lg:border-b-0 lg:border-r border-[#E1E7EF] shrink-0"
+          className="relative lg:w-[58%] h-[44vh] lg:h-full bg-[#0E1729] border-b lg:border-b-0 lg:border-r border-[#293A54] shrink-0"
         >
           <SpaceExplorerScene
             vehicle={vehicle}
@@ -378,16 +380,16 @@ export const SpaceExplorerScreen: React.FC = () => {
           />
 
           <div className="pointer-events-none absolute top-3.5 left-3.5 right-3.5 flex flex-wrap items-start justify-between gap-2 z-10">
-            <div className="bg-[#FFFFFF]/95 backdrop-blur-sm border border-[#E1E7EF] rounded-xl px-3.5 py-2 shadow-sm max-w-md">
+            <div className="bg-[#131F33]/92 backdrop-blur-md border border-[#293A54] rounded-xl px-3.5 py-2 shadow-lg max-w-md">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-display text-sm font-bold text-[#172033]">
+                <span className="font-display text-sm font-bold text-[#F6F8FC]">
                   {vehicle.name}
                 </span>
                 <span
                   className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                     vehicle.modelSource === 'nasa_glb'
-                      ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                      : 'bg-[#FFF1DD] border-[#F39A32]/40 text-[#D97706]'
+                      ? 'rv-badge-green'
+                      : 'rv-badge-orange'
                   }`}
                 >
                   {vehicle.modelSource === 'nasa_glb'
@@ -395,20 +397,20 @@ export const SpaceExplorerScreen: React.FC = () => {
                     : 'RESEARCH-BASED 3D RECONSTRUCTION'}
                 </span>
               </div>
-              <div className="text-[11px] text-[#687386] mt-0.5">
+              <div className="text-[11px] text-[#9FB0C7] mt-0.5">
                 {vehicle.subtype} · Drag to rotate · Scroll to zoom · Right-drag to pan
               </div>
             </div>
           </div>
 
           {activeComponent && (
-            <div className="absolute bottom-14 left-3.5 right-3.5 sm:right-auto sm:max-w-sm z-20 bg-[#FFFFFF]/96 backdrop-blur-sm border border-[#F39A32] rounded-xl p-3.5 shadow-lg">
+            <div className="absolute bottom-14 left-3.5 right-3.5 sm:right-auto sm:max-w-sm z-20 bg-[#131F33]/95 backdrop-blur-md border border-[#F4A12F] rounded-xl p-3.5 shadow-xl">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#D97706]">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#F4A12F]">
                     Component · {activeComponent.role}
                   </div>
-                  <div className="font-display text-sm font-bold text-[#172033]">
+                  <div className="font-display text-sm font-bold text-[#F6F8FC]">
                     {activeComponent.name}
                   </div>
                 </div>
@@ -418,13 +420,13 @@ export const SpaceExplorerScreen: React.FC = () => {
                     setSelectedComponentId(null);
                     resetView();
                   }}
-                  className="p-1 rounded-lg hover:bg-[#F7F9FC] text-[#687386]"
+                  className="p-1 rounded-lg hover:bg-[#0B1220] text-[#9FB0C7]"
                   aria-label="Return to Full Model"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <p className="text-xs text-[#687386] mt-1 leading-relaxed">
+              <p className="text-xs text-[#9FB0C7] mt-1 leading-relaxed">
                 {activeComponent.description}
               </p>
               <button
@@ -433,7 +435,7 @@ export const SpaceExplorerScreen: React.FC = () => {
                   setSelectedComponentId(null);
                   resetView();
                 }}
-                className="mt-2 text-[11px] font-bold text-[#D97706] hover:underline"
+                className="mt-2 text-[11px] font-bold text-[#F4A12F] hover:underline"
               >
                 ← Return to Full Model
               </button>
@@ -448,8 +450,8 @@ export const SpaceExplorerScreen: React.FC = () => {
                 onClick={() => setAutoRotate((r) => !r)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border shadow-sm transition ${
                   autoRotate
-                    ? 'bg-[#FFF1DD] border-[#F39A32] text-[#D97706]'
-                    : 'bg-[#FFFFFF] border-[#E1E7EF] text-[#172033]'
+                    ? 'rv-badge-blue'
+                    : 'bg-[#131F33] border-[#293A54] text-[#F6F8FC]'
                 }`}
               >
                 {autoRotate ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
@@ -465,8 +467,8 @@ export const SpaceExplorerScreen: React.FC = () => {
                   }}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border shadow-sm transition ${
                     exploded
-                      ? 'bg-[#F39A32] border-[#D97706] text-white'
-                      : 'bg-[#FFFFFF] border-[#E1E7EF] text-[#172033] hover:border-[#F39A32]'
+                      ? 'bg-[#F4A12F] border-[#F4A12F] text-[#0B1220]'
+                      : 'bg-[#131F33] border-[#293A54] text-[#F6F8FC] hover:border-[#F4A12F]'
                   }`}
                 >
                   <Layers className="w-3.5 h-3.5" />
@@ -479,8 +481,8 @@ export const SpaceExplorerScreen: React.FC = () => {
                 onClick={() => setShowLabels((l) => !l)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border shadow-sm transition ${
                   showLabels
-                    ? 'bg-[#DCEBFF] border-blue-300 text-blue-800'
-                    : 'bg-[#FFFFFF] border-[#E1E7EF] text-[#172033]'
+                    ? 'rv-badge-blue'
+                    : 'bg-[#131F33] border-[#293A54] text-[#F6F8FC]'
                 }`}
               >
                 <Tag className="w-3.5 h-3.5" />
@@ -492,14 +494,14 @@ export const SpaceExplorerScreen: React.FC = () => {
               <button
                 type="button"
                 onClick={resetView}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#FFFFFF] border border-[#E1E7EF] hover:border-[#F39A32] text-xs font-semibold text-[#172033] shadow-sm transition"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#131F33] border border-[#293A54] hover:border-[#2789D8] text-xs font-semibold text-[#F6F8FC] shadow-sm transition"
               >
                 <RotateCcw className="w-3.5 h-3.5" /> Reset Camera
               </button>
               <button
                 type="button"
                 onClick={toggleFullscreen}
-                className="p-1.5 rounded-lg bg-[#FFFFFF] border border-[#E1E7EF] hover:border-[#F39A32] text-[#172033] shadow-sm transition"
+                className="p-1.5 rounded-lg bg-[#131F33] border border-[#293A54] hover:border-[#2789D8] text-[#F6F8FC] shadow-sm transition"
                 aria-label="Toggle Fullscreen"
               >
                 {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -509,26 +511,26 @@ export const SpaceExplorerScreen: React.FC = () => {
         </div>
 
         {/* RIGHT: Educational Dossier & Classification Guides */}
-        <aside className="flex-1 overflow-y-auto custom-scrollbar bg-[#FFFFFF] p-5 sm:p-6 space-y-6">
-          <div className="space-y-2 border-b border-[#E1E7EF] pb-4">
+        <aside className="flex-1 overflow-y-auto custom-scrollbar bg-[#0B1220] p-5 sm:p-6 space-y-6">
+          <div className="space-y-2 border-b border-[#293A54] pb-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-[#DCEBFF] text-blue-800 text-[11px] font-bold uppercase">
+              <span className="px-2.5 py-0.5 rounded-full rv-badge-blue text-[11px] font-bold uppercase">
                 {vehicle.subtype}
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#F7F9FC] border border-[#E1E7EF] text-[#172033] text-[11px] font-semibold">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#131F33] border border-[#293A54] text-[#F6F8FC] text-[11px] font-semibold">
                 {vehicle.status}
               </span>
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#172033]">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F6F8FC]">
               {vehicle.name}
             </h2>
-            <p className="text-sm text-[#687386]">{vehicle.tagline}</p>
-            <div className="text-xs text-[#687386] pt-1 flex flex-wrap gap-x-4 gap-y-1">
+            <p className="text-sm text-[#9FB0C7]">{vehicle.tagline}</p>
+            <div className="text-xs text-[#657386] pt-1 flex flex-wrap gap-x-4 gap-y-1">
               <span>
-                Agency: <strong className="text-[#172033]">{vehicle.agency}</strong>
+                Agency: <strong className="text-[#F6F8FC]">{vehicle.agency}</strong>
               </span>
               <span>
-                First Flight: <strong className="text-[#172033]">{vehicle.firstFlight}</strong>
+                First Flight: <strong className="text-[#F6F8FC]">{vehicle.firstFlight}</strong>
               </span>
             </div>
           </div>
@@ -536,31 +538,31 @@ export const SpaceExplorerScreen: React.FC = () => {
           {vehicle.hasVerifiedPhoto && vehicle.photoPath && (
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <h3 className="flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#D97706]">
-                  <Camera className="w-4 h-4 text-[#F39A32]" /> Photographic Reference
+                <h3 className="flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#F4A12F]">
+                  <Camera className="w-4 h-4 text-[#F4A12F]" /> Photographic Reference
                 </h3>
                 <button
                   type="button"
                   onClick={() => setPhotoLightbox(true)}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#687386] hover:text-[#172033]"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#9FB0C7] hover:text-[#F6F8FC]"
                 >
                   <Eye className="w-3.5 h-3.5" /> Enlarge
                 </button>
               </div>
               <figure
                 onClick={() => setPhotoLightbox(true)}
-                className="rounded-2xl overflow-hidden border border-[#E1E7EF] bg-[#F7F9FC] cursor-pointer group"
+                className="rounded-2xl overflow-hidden border border-[#293A54] bg-[#131F33] cursor-pointer group"
               >
-                <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-[#0f172a]">
+                <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-[#0B1220]">
                   <img
                     key={vehicle.id}
                     src={vehicle.photoPath}
                     alt={vehicle.photoCaption}
-                    className="w-full h-full object-contain bg-[#0f172a] group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-contain bg-[#0B1220] group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <figcaption className="px-3.5 py-2.5 text-[11px] text-[#687386] border-t border-[#E1E7EF]">
-                  <div className="font-semibold text-[#172033]">{vehicle.photoCaption}</div>
+                <figcaption className="px-3.5 py-2.5 text-[11px] text-[#657386] border-t border-[#293A54]">
+                  <div className="font-semibold text-[#F6F8FC]">{vehicle.photoCaption}</div>
                   <div>
                     Photo Credit: {vehicle.photoCredit} · {vehicle.photoDate}
                   </div>
@@ -570,21 +572,21 @@ export const SpaceExplorerScreen: React.FC = () => {
           )}
 
           {/* Overview, History & Purpose */}
-          <div className="space-y-4 text-sm text-[#687386] leading-relaxed">
+          <div className="space-y-4 text-sm text-[#9FB0C7] leading-relaxed">
             <div>
-              <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#172033] mb-1">
+              <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#F6F8FC] mb-1">
                 Overview
               </h3>
               <p>{vehicle.overview}</p>
             </div>
             <div>
-              <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#172033] mb-1">
+              <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#F6F8FC] mb-1">
                 Historical Background
               </h3>
               <p>{vehicle.history}</p>
             </div>
             <div>
-              <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#172033] mb-1">
+              <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#F6F8FC] mb-1">
                 Purpose
               </h3>
               <p>{vehicle.purpose}</p>
@@ -593,14 +595,14 @@ export const SpaceExplorerScreen: React.FC = () => {
 
           {/* Technical Specifications */}
           <div className="space-y-2.5">
-            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#D97706]">
+            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#F4A12F]">
               Technical Specifications
             </h3>
             <div className="grid grid-cols-2 gap-2.5">
               {vehicle.specs.map((spec) => (
-                <div key={spec.label} className="p-3 rounded-xl bg-[#F7F9FC] border border-[#E1E7EF]">
-                  <div className="text-[11px] text-[#687386]">{spec.label}</div>
-                  <div className="text-sm font-bold text-[#172033] mt-0.5">{spec.value}</div>
+                <div key={spec.label} className="p-3 rounded-xl bg-[#131F33] border border-[#293A54]">
+                  <div className="text-[11px] text-[#657386]">{spec.label}</div>
+                  <div className="font-display text-sm font-bold text-[#F6F8FC] mt-0.5">{spec.value}</div>
                 </div>
               ))}
             </div>
@@ -609,7 +611,7 @@ export const SpaceExplorerScreen: React.FC = () => {
           {/* Components */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#D97706]">
+              <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#F4A12F]">
                 Explore Components
               </h3>
               {selectedComponentId && (
@@ -619,7 +621,7 @@ export const SpaceExplorerScreen: React.FC = () => {
                     setSelectedComponentId(null);
                     resetView();
                   }}
-                  className="text-[11px] font-semibold text-[#687386] hover:text-[#172033]"
+                  className="text-[11px] font-semibold text-[#9FB0C7] hover:text-[#F6F8FC]"
                 >
                   Return to Full Model
                 </button>
@@ -635,19 +637,19 @@ export const SpaceExplorerScreen: React.FC = () => {
                     onClick={() => handleSelectComponent(comp.id)}
                     className={`w-full text-left p-3.5 rounded-xl border transition ${
                       active
-                        ? 'bg-[#FFF1DD] border-[#F39A32]'
-                        : 'bg-[#F7F9FC] border-[#E1E7EF] hover:border-[#F39A32]/55'
+                        ? 'bg-[#F4A12F]/14 border-[#F4A12F]'
+                        : 'bg-[#131F33] border-[#293A54] hover:border-[#2789D8]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-xs font-bold text-[#172033]">
+                      <span className="font-display text-xs font-bold text-[#F6F8FC]">
                         {comp.name}
                       </span>
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-[#E1E7EF] text-[#687386]">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#0B1220] border border-[#293A54] text-[#9FB0C7]">
                         {comp.role}
                       </span>
                     </div>
-                    <p className="text-xs text-[#687386] mt-1 leading-relaxed">
+                    <p className="text-xs text-[#9FB0C7] mt-1 leading-relaxed">
                       {comp.description}
                     </p>
                   </button>
@@ -658,22 +660,22 @@ export const SpaceExplorerScreen: React.FC = () => {
 
           {/* Classification Guide Cards (when a category is active) */}
           {activeGuides.length > 0 && (
-            <div className="space-y-3 pt-2 border-t border-[#E1E7EF]">
-              <h3 className="flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#172033]">
-                <BookOpen className="w-4 h-4 text-[#F39A32]" /> Classification Guide
+            <div className="space-y-3 pt-2 border-t border-[#293A54]">
+              <h3 className="flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#F6F8FC]">
+                <BookOpen className="w-4 h-4 text-[#F4A12F]" /> Classification Guide
               </h3>
               {activeGuides.map((g) => (
-                <div key={g.id} className="p-4 rounded-xl bg-[#F7F9FC] border border-[#E1E7EF] space-y-2">
-                  <div className="font-display text-xs font-bold text-[#D97706]">{g.title}</div>
-                  <p className="text-xs text-[#687386] leading-relaxed">{g.summary}</p>
+                <div key={g.id} className="p-4 rounded-xl bg-[#131F33] border border-[#293A54] space-y-2">
+                  <div className="font-display text-xs font-bold text-[#F4A12F]">{g.title}</div>
+                  <p className="text-xs text-[#9FB0C7] leading-relaxed">{g.summary}</p>
                   <div className="flex flex-wrap gap-1.5">
                     {g.examples.map((ex) => (
-                      <span key={ex} className="text-[10px] font-semibold px-2 py-0.5 rounded bg-white border border-[#E1E7EF] text-[#172033]">
+                      <span key={ex} className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#0B1220] border border-[#293A54] text-[#F6F8FC]">
                         {ex}
                       </span>
                     ))}
                   </div>
-                  <ul className="space-y-1 text-[11px] text-[#687386] list-disc list-inside pt-1">
+                  <ul className="space-y-1 text-[11px] text-[#9FB0C7] list-disc list-inside pt-1">
                     {g.keyPoints.map((pt) => (
                       <li key={pt}>{pt}</li>
                     ))}
@@ -685,26 +687,26 @@ export const SpaceExplorerScreen: React.FC = () => {
 
           {/* Interesting Facts */}
           <div className="space-y-2.5">
-            <h3 className="flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#D97706]">
-              <Sparkles className="w-4 h-4 text-[#F39A32]" /> Interesting Facts
+            <h3 className="flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#F4A12F]">
+              <Sparkles className="w-4 h-4 text-[#F4A12F]" /> Interesting Facts
             </h3>
             <ul className="space-y-2">
               {vehicle.facts.map((fact, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-2.5 p-3 rounded-xl bg-[#F7F9FC] border border-[#E1E7EF] text-xs text-[#172033] leading-relaxed"
+                  className="flex items-start gap-2.5 p-3 rounded-xl bg-[#131F33] border border-[#293A54] text-xs text-[#F6F8FC] leading-relaxed"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-[#F39A32] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#F4A12F] shrink-0 mt-0.5" />
                   <span>{fact}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#EEF2F7] border border-[#E1E7EF] text-[11px] text-[#687386] flex items-start gap-2.5">
-            <Info className="w-4 h-4 text-[#172033] shrink-0 mt-0.5" />
+          <div className="p-4 rounded-xl bg-[#131F33] border border-[#293A54] text-[11px] text-[#9FB0C7] flex items-start gap-2.5">
+            <Info className="w-4 h-4 text-[#2789D8] shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <div className="font-bold text-[#172033]">Asset Provenance &amp; Licensing</div>
+              <div className="font-bold text-[#F6F8FC]">Asset Provenance &amp; Licensing</div>
               <div>{vehicle.modelCredit}</div>
               {vehicle.hasVerifiedPhoto && <div>Reference Photo: {vehicle.photoCredit}</div>}
             </div>
@@ -714,23 +716,23 @@ export const SpaceExplorerScreen: React.FC = () => {
 
       {photoLightbox && vehicle.hasVerifiedPhoto && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#172033]/80 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1220]/85 backdrop-blur-sm"
           onClick={() => setPhotoLightbox(false)}
           role="dialog"
           aria-modal="true"
         >
           <div
-            className="max-w-3xl w-full bg-[#FFFFFF] rounded-2xl overflow-hidden shadow-2xl border border-[#E1E7EF]"
+            className="max-w-3xl w-full rv-card rounded-2xl overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <img
               src={vehicle.photoPath}
               alt={vehicle.photoCaption}
-              className="w-full max-h-[72vh] object-contain bg-[#0f172a]"
+              className="w-full max-h-[72vh] object-contain bg-[#0B1220]"
             />
-            <div className="p-4 flex items-center justify-between gap-4 border-t border-[#E1E7EF]">
-              <div className="text-xs text-[#687386]">
-                <div className="font-bold text-[#172033]">{vehicle.photoCaption}</div>
+            <div className="p-4 flex items-center justify-between gap-4 border-t border-[#293A54]">
+              <div className="text-xs text-[#9FB0C7]">
+                <div className="font-bold text-[#F6F8FC]">{vehicle.photoCaption}</div>
                 <div>
                   {vehicle.photoCredit} · {vehicle.photoDate}
                 </div>
@@ -738,7 +740,7 @@ export const SpaceExplorerScreen: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setPhotoLightbox(false)}
-                className="px-4 py-2 rounded-xl rv-btn-primary text-xs font-bold"
+                className="px-4 py-2 rounded-xl rv-btn-primary text-xs"
               >
                 Close
               </button>

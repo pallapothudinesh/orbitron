@@ -1,28 +1,28 @@
-# ROCKETVERSE
+# ORBITRON
 
-**ROCKETVERSE** is an interactive 3D space shooter, aerospace customization lab, real-time online multiplayer game, and NASA 3D Space Explorer built with React, Three.js, React Three Fiber, TypeScript, Tailwind CSS, Zustand, and Node.js WebSockets (`ws`).
+**EXPLORE BEYOND. PLAY BEYOND.**
+
+**ORBITRON** is an interactive 3D space shooter, aerospace customization lab, real-time online multiplayer platform, and NASA 3D Space Explorer built with React, Three.js, React Three Fiber, TypeScript, Tailwind CSS, Zustand, and Node.js WebSockets (`ws`).
 
 ---
 
-## Showcase Gallery & Video
-
-- **Gameplay Tour Video (`MP4`):** [Watch Rocketverse Tour Video](docs/media/rocketverse-tour.mp4)
+## Showcase Gallery
 
 ## Aerospace Landing Page
 
-White-theme aerospace landing page featuring the sticky navigation bar, hero overview, quick-launch actions, and live 3D Vanguard X-1 rocket preview.
+Deep Space Navy (`#0B1220`) landing page featuring the official ORBITRON emblem, sticky navigation bar, `Space Grotesk` & `Inter` typography, Rocket Orange & Cosmic Blue CTAs, and live 3D Vanguard X-1 spacecraft.
 
 ![Aerospace Landing Page](screenshots/aerospace-landing-page.png)
 
 ## Interactive 3D Customization Studio
 
-Inline 3D rocket hangar (`BUILD YOUR LEGEND`) with live OrbitControls preview, livery presets, custom colors, engines, wings, nose cones, weapons, and hull/shield stats.
+Inline 3D aerospace hangar (`BUILD YOUR LEGEND`) with live OrbitControls preview, livery presets, custom colors, engines, wings, nose cones, weapons, and hull/shield stats.
 
 ![Interactive 3D Customization Studio](screenshots/rocket-customization.png)
 
 ## Mission Selection
 
-Selectable game mode cards (`CHOOSE YOUR MISSION`) with mission thumbnails, difficulty/reward badges, and instant launch controls.
+Selectable game mode cards (`CHOOSE YOUR MISSION`) with custom mission artwork, difficulty/reward badges, and instant launch controls.
 
 ![Mission Selection](screenshots/mission-selection.png)
 
@@ -54,9 +54,9 @@ First-person 3D aerospace cockpit interior with Solar Flare tactical HUD, radar,
 
 ## Features
 
-- **White Aerospace Gaming Website & Scrollable Landing Page**
-  - Clean light-mode UI (`#FFFFFF`, `#F7F9FC`, `#172033`, `#F39A32`, `#E1E7EF`) with sticky navigation bar, live viewport-gated 3D rocket showcase hero, 6/8 mission mode cards, inline 3D customization dashboard, live WebSocket multiplayer hub, how-to-play flight reference, and footer dialogs.
-- **NASA & Aerospace Space Explorer (`SPACE EXPLORER`)**
+- **ORBITRON Aerospace Platform & Scrollable Landing Page**
+  - Deep Space Navy UI (`#0B1220`, `#131F33`, `#293A54`, `#F4A12F`, `#2789D8`, `#F6F8FC`, `#657386`, `#172D28`) with `Space Grotesk` display headings/navigation and `Inter` UI copy, sticky navigation bar, live 3D rocket showcase hero, 6/8 mission mode cards, inline 3D customization dashboard, live WebSocket multiplayer hub, flight academy controls, and legal/profile modals.
+- **NASA & Aerospace Space Explorer (`ORBITRON SPACE EXPLORER`)**
   - Interactive two-column exhibition across **10 categories** (`Rockets`, `Spacecraft`, `Space Capsules`, `Space Shuttles`, `Space Stations`, `Satellites`, `Space Telescopes`, `Space Probes`, `Space Landers`, `Space Rovers`) and **8 filter chips** + search bar covering **61 real-world aerospace vehicles**.
   - Includes **20 official NASA 3D Resources `.glb` models** (`public/models/`) alongside clearly labeled research-based 3D PBR reconstructions, interactive component highlighting, Exploded View, labels, fullscreen inspection, and verified NASA/Wikimedia reference photographs (`public/photos/`).
 - **Ultra-Realistic 3D Rocket & Customization Lab**
@@ -70,10 +70,10 @@ First-person 3D aerospace cockpit interior with Solar Flare tactical HUD, radar,
   6. **Space Station Defence** — Defend Aegis Orbital Station across siege waves.
   7. **Cockpit Simulator** — First-person 3D aerospace cockpit interior with Solar Flare tactical HUD (`TAC-RADAR`, artificial horizon, target-lock reticle, velocity readout).
   8. **Space Racing** — Race against AI starfighters through holographic checkpoint gates.
-- **Real-Time Online Multiplayer (`MULTIPLAYER`)**
+- **Real-Time Online Multiplayer (`ORBITRON MULTIPLAYER`)**
   - Authoritative Node.js WebSocket server (`server/index.ts`, `RoomManager.ts`, `GameSimulation.ts`, `ProfileStore.ts`) supporting private/public rooms (2–8 players), 6-character invite codes, 3D lobby rocket inspection, chat, and Third-Person / First-Person Cockpit camera toggling.
 - **Performance & Graphics Settings**
-  - `Low` / `Medium` / `High` graphics presets plus `Auto Performance` scaling, `InstancedMesh` pools, procedural Web Audio SFX/music synthesizer, and development performance telemetry.
+  - `Low` / `Medium` / `High` graphics presets plus `Auto Performance` scaling, `InstancedMesh` pools, procedural Web Audio SFX/music synthesizer, and seamless graphics scaling.
 
 ---
 

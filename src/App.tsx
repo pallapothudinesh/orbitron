@@ -135,10 +135,10 @@ export const App: React.FC = () => {
 
   const rootContainerClass =
     screen === 'home'
-      ? 'min-h-screen w-full overflow-x-hidden bg-[#FFFFFF] text-[#172033]'
+      ? 'min-h-screen w-full overflow-x-hidden bg-[#0B1220] text-[#F6F8FC]'
       : screen === 'playing'
-      ? 'w-screen h-screen overflow-hidden bg-[#040610] text-slate-100'
-      : 'w-screen h-screen overflow-hidden bg-[#F7F9FC] text-[#172033]';
+      ? 'w-screen h-screen overflow-hidden bg-[#0B1220] text-[#F6F8FC]'
+      : 'w-screen h-screen overflow-hidden bg-[#0B1220] text-[#F6F8FC]';
 
   return (
     <div className={rootContainerClass}>

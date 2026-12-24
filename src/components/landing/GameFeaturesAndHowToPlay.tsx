@@ -27,56 +27,56 @@ const FEATURES = [
     desc: 'Multi-section metallic fuselages, PBR roughness/metalness textures, combustion nozzles, glass canopies, and crisp panel detailing.',
     icon: Rocket,
     tag: 'PBR 3D CRAFT',
-    accentBg: 'bg-[#FFF1DD] text-[#D97706]',
+    accentBg: 'bg-[#F4A12F]/15 text-[#F4A12F] border border-[#F4A12F]/35',
   },
   {
     title: 'Immersive Space Environments',
     desc: 'Six atmospheric space sectors featuring realistic star fields, nebulae, solar flare lighting, planetary rings, and space stations.',
     icon: Compass,
     tag: '6 SECTORS',
-    accentBg: 'bg-[#DCEBFF] text-blue-700',
+    accentBg: 'bg-[#2789D8]/18 text-[#2789D8] border border-[#2789D8]/40',
   },
   {
     title: 'Advanced Customization',
     desc: 'Swap body geometry, hull alloys, engines, wings, nose cones, plasma exhaust colors, weapons, and paint persisted locally.',
     icon: Wrench,
     tag: 'LIVE 3D LAB',
-    accentBg: 'bg-[#FFF1DD] text-[#D97706]',
+    accentBg: 'bg-[#F4A12F]/15 text-[#F4A12F] border border-[#F4A12F]/35',
   },
   {
     title: 'Realistic Asteroids',
     desc: 'Six rocky and metallic asteroid archetypes with procedural vertex displacement, impact craters, tumbling physics, and debris shatters.',
     icon: Mountain,
     tag: '6 ROCK TYPES',
-    accentBg: 'bg-[#F1F4F8] text-[#172033]',
+    accentBg: 'bg-[#2789D8]/18 text-[#93C5FD] border border-[#293A54]',
   },
   {
     title: 'First-Person Cockpit',
     desc: 'Solar Flare 3D cockpit interior with multi-function displays, tactical radar, target-lock reticle, velocity HUD, and flight stick.',
     icon: Crosshair,
     tag: 'SOLAR HUD',
-    accentBg: 'bg-[#FFF1DD] text-[#D97706]',
+    accentBg: 'bg-[#F4A12F]/15 text-[#F4A12F] border border-[#F4A12F]/35',
   },
   {
     title: 'Third-Person Camera',
     desc: 'Smooth delta-time chase camera with banking roll response, speed-reactive framing, and controlled impact camera feedback.',
     icon: Camera,
     tag: 'DYNAMIC CHASE',
-    accentBg: 'bg-[#DCEBFF] text-blue-700',
+    accentBg: 'bg-[#2789D8]/18 text-[#2789D8] border border-[#2789D8]/40',
   },
   {
     title: 'Combat Systems',
     desc: 'Four distinct armaments (Laser, Dual Laser, Plasma Cannon, Energy Blasters) with overdrive cores and deflector shields.',
     icon: Flame,
     tag: '4 LOADOUTS',
-    accentBg: 'bg-[#FFF1DD] text-[#D97706]',
+    accentBg: 'bg-[#F4A12F]/15 text-[#F4A12F] border border-[#F4A12F]/35',
   },
   {
     title: 'Missions and Challenges',
     desc: 'Eight specialized game modes including 3-phase boss battles, space station sieges, checkpoint races, and survival storms.',
     icon: Trophy,
     tag: '8 GAME MODES',
-    accentBg: 'bg-[#DCEBFF] text-blue-700',
+    accentBg: 'bg-[#2789D8]/18 text-[#2789D8] border border-[#2789D8]/40',
   },
 ];
 
@@ -88,19 +88,19 @@ export const GameFeaturesSection: React.FC<GameFeaturesSectionProps> = ({
   return (
     <section
       id="features"
-      className="relative scroll-mt-16 w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#EEF2F7] border-t border-[#E1E7EF]"
+      className="relative scroll-mt-16 w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#0E1729] border-t border-[#293A54]"
     >
       <div className="max-w-7xl mx-auto space-y-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2.5">
-            <div className="text-xs font-display font-bold tracking-[0.18em] text-[#D97706] uppercase">
+            <div className="text-xs font-display font-bold tracking-[0.18em] text-[#F4A12F] uppercase">
               Game Capabilities
             </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#172033]">
+            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#F6F8FC]">
               ENGINEERED FOR DEEP SPACE
             </h2>
-            <p className="text-sm sm:text-base text-[#687386] max-w-2xl">
-              Every system below runs live inside ROCKETVERSE&apos;s Three.js and WebGL engine — optimized with instanced meshes, object pooling, and Low/Medium/High quality tiers.
+            <p className="text-sm sm:text-base text-[#9FB0C7] max-w-2xl">
+              Every system below runs live inside ORBITRON&apos;s Three.js and WebGL engine — optimized with instanced meshes, object pooling, and Low/Medium/High quality tiers.
             </p>
           </div>
 
@@ -108,14 +108,14 @@ export const GameFeaturesSection: React.FC<GameFeaturesSectionProps> = ({
             <button
               type="button"
               onClick={() => onPlayMode('cockpit_simulator')}
-              className="px-4 py-2.5 rounded-xl rv-btn-outline-accent text-xs font-display font-bold tracking-wide"
+              className="px-4 py-2.5 rounded-xl rv-btn-outline-accent text-xs tracking-wide"
             >
               Launch Cockpit View →
             </button>
             <button
               type="button"
               onClick={onOpenSettings}
-              className="px-4 py-2.5 rounded-xl rv-btn-secondary text-xs font-semibold"
+              className="px-4 py-2.5 rounded-xl rv-btn-blue text-xs"
             >
               Graphics &amp; FPS Settings
             </button>
@@ -148,18 +148,18 @@ export const GameFeaturesSection: React.FC<GameFeaturesSectionProps> = ({
                     >
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-display font-bold tracking-wider px-2.5 py-1 rounded-full bg-[#F7F9FC] border border-[#E1E7EF] text-[#687386]">
+                    <span className="text-[10px] font-display font-bold tracking-wider px-2.5 py-1 rounded-full bg-[#0B1220] border border-[#293A54] text-[#657386]">
                       {feat.tag}
                     </span>
                   </div>
 
-                  <h3 className="font-display text-base font-bold text-[#172033] group-hover:text-[#D97706] transition-colors">
+                  <h3 className="font-display text-base font-bold text-[#F6F8FC] group-hover:text-[#F4A12F] transition-colors">
                     {feat.title}
                   </h3>
-                  <p className="text-sm text-[#687386] leading-relaxed">{feat.desc}</p>
+                  <p className="text-sm text-[#9FB0C7] leading-relaxed">{feat.desc}</p>
                 </div>
 
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700 pt-1">
+                <div className="inline-flex items-center gap-1.5 self-start text-xs font-semibold px-2.5 py-1 rounded-full rv-badge-green">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Live in Engine</span>
                 </div>
@@ -199,18 +199,18 @@ export const HowToPlaySection: React.FC<{ onScrollToModes: () => void }> = ({ on
   return (
     <section
       id="how-to-play"
-      className="relative scroll-mt-16 w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#F7F9FC] border-t border-[#E1E7EF]"
+      className="relative scroll-mt-16 w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#0E1729] border-t border-[#293A54]"
     >
       <div className="max-w-7xl mx-auto space-y-12">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-2.5">
-            <div className="text-xs font-display font-bold tracking-[0.18em] text-[#D97706] uppercase">
+            <div className="text-xs font-display font-bold tracking-[0.18em] text-[#F4A12F] uppercase">
               Flight Academy &amp; Controls
             </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#172033]">
+            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#F6F8FC]">
               HOW TO PLAY
             </h2>
-            <p className="text-sm sm:text-base text-[#687386] max-w-2xl">
+            <p className="text-sm sm:text-base text-[#9FB0C7] max-w-2xl">
               Go from hangar assembly to orbital combat in four quick steps.
             </p>
           </div>
@@ -218,9 +218,9 @@ export const HowToPlaySection: React.FC<{ onScrollToModes: () => void }> = ({ on
           <button
             type="button"
             onClick={onScrollToModes}
-            className="inline-flex items-center gap-2 self-start lg:self-auto px-4 py-2.5 rounded-xl rv-btn-secondary text-xs font-display font-bold tracking-wide"
+            className="inline-flex items-center gap-2 self-start lg:self-auto px-4 py-2.5 rounded-xl rv-btn-blue text-xs tracking-wide"
           >
-            <Layers className="w-4 h-4 text-[#F39A32]" /> Pick First Mission →
+            <Layers className="w-4 h-4 text-[#2789D8]" /> Pick First Mission →
           </button>
         </div>
 
@@ -232,11 +232,11 @@ export const HowToPlaySection: React.FC<{ onScrollToModes: () => void }> = ({ on
                 className="rv-card rv-card-hover rounded-2xl p-6 flex flex-col justify-between gap-3"
               >
                 <div className="space-y-3">
-                  <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#FFF1DD] border border-[#F39A32]/35 font-display text-xs font-bold text-[#D97706]">
+                  <div className="inline-flex items-center px-3 py-1 rounded-full rv-badge-orange font-display text-xs font-bold">
                     STEP {item.step}
                   </div>
-                  <h3 className="font-display text-lg font-bold text-[#172033]">{item.title}</h3>
-                  <p className="text-sm text-[#687386] leading-relaxed">{item.desc}</p>
+                  <h3 className="font-display text-lg font-bold text-[#F6F8FC]">{item.title}</h3>
+                  <p className="text-sm text-[#9FB0C7] leading-relaxed">{item.desc}</p>
                 </div>
               </div>
             ))}
@@ -245,52 +245,52 @@ export const HowToPlaySection: React.FC<{ onScrollToModes: () => void }> = ({ on
           {/* Flight Controls Reference Card */}
           <div className="lg:col-span-4 rv-card rounded-2xl p-6 flex flex-col justify-between gap-5">
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-xs font-display font-bold tracking-wider text-[#D97706]">
-                <Gauge className="w-4 h-4 text-[#F39A32]" /> FLIGHT CONTROLS
+              <div className="flex items-center gap-2 text-xs font-display font-bold tracking-wider text-[#F4A12F]">
+                <Gauge className="w-4 h-4 text-[#F4A12F]" /> FLIGHT CONTROLS
               </div>
-              <h3 className="font-display text-lg font-bold text-[#172033]">
+              <h3 className="font-display text-lg font-bold text-[#F6F8FC]">
                 Instant Pilot Reference
               </h3>
-              <p className="text-xs text-[#687386]">
+              <p className="text-xs text-[#9FB0C7]">
                 Consistent across Third-Person Flight, First-Person Cockpit Simulator, Space Racing, and Online Multiplayer.
               </p>
             </div>
 
             <div className="space-y-2.5 text-xs">
-              <div className="flex items-center justify-between p-3 rounded-xl bg-[#F7F9FC] border border-[#E1E7EF]">
-                <span className="text-[#172033] font-semibold">Move &amp; Steer</span>
-                <div className="flex items-center gap-1 font-mono font-bold text-[#172033]">
-                  <kbd className="px-2 py-0.5 rounded bg-[#FFFFFF] border border-[#CBD5E1] shadow-xs">W</kbd>
-                  <kbd className="px-2 py-0.5 rounded bg-[#FFFFFF] border border-[#CBD5E1] shadow-xs">A</kbd>
-                  <kbd className="px-2 py-0.5 rounded bg-[#FFFFFF] border border-[#CBD5E1] shadow-xs">S</kbd>
-                  <kbd className="px-2 py-0.5 rounded bg-[#FFFFFF] border border-[#CBD5E1] shadow-xs">D</kbd>
+              <div className="flex items-center justify-between p-3 rounded-xl bg-[#0B1220] border border-[#293A54]">
+                <span className="text-[#F6F8FC] font-semibold">Move &amp; Steer</span>
+                <div className="flex items-center gap-1 font-mono font-bold text-[#F6F8FC]">
+                  <kbd className="px-2 py-0.5 rounded bg-[#131F33] border border-[#293A54]">W</kbd>
+                  <kbd className="px-2 py-0.5 rounded bg-[#131F33] border border-[#293A54]">A</kbd>
+                  <kbd className="px-2 py-0.5 rounded bg-[#131F33] border border-[#293A54]">S</kbd>
+                  <kbd className="px-2 py-0.5 rounded bg-[#131F33] border border-[#293A54]">D</kbd>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-xl bg-[#F7F9FC] border border-[#E1E7EF]">
-                <span className="text-[#172033] font-semibold">Fire Weapons</span>
-                <kbd className="px-3 py-0.5 rounded bg-[#FFFFFF] border border-[#CBD5E1] font-mono font-bold text-[#172033]">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-[#0B1220] border border-[#293A54]">
+                <span className="text-[#F6F8FC] font-semibold">Fire Weapons</span>
+                <kbd className="px-3 py-0.5 rounded bg-[#131F33] border border-[#293A54] font-mono font-bold text-[#F6F8FC]">
                   SPACEBAR
                 </kbd>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-xl bg-[#F7F9FC] border border-[#E1E7EF]">
-                <span className="text-[#172033] font-semibold">Afterburner Boost</span>
-                <kbd className="px-3 py-0.5 rounded bg-[#FFFFFF] border border-[#CBD5E1] font-mono font-bold text-[#172033]">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-[#0B1220] border border-[#293A54]">
+                <span className="text-[#F6F8FC] font-semibold">Afterburner Boost</span>
+                <kbd className="px-3 py-0.5 rounded bg-[#131F33] border border-[#293A54] font-mono font-bold text-[#F6F8FC]">
                   SHIFT
                 </kbd>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-xl bg-[#F7F9FC] border border-[#E1E7EF]">
-                <span className="text-[#172033] font-semibold">Pause / Menu</span>
-                <kbd className="px-3 py-0.5 rounded bg-[#FFFFFF] border border-[#CBD5E1] font-mono font-bold text-[#172033]">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-[#0B1220] border border-[#293A54]">
+                <span className="text-[#F6F8FC] font-semibold">Pause / Menu</span>
+                <kbd className="px-3 py-0.5 rounded bg-[#131F33] border border-[#293A54] font-mono font-bold text-[#F6F8FC]">
                   ESC
                 </kbd>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-[#172033] bg-[#DCEBFF]/60 border border-[#BFDBFE] rounded-xl px-3.5 py-2.5">
-              <Sparkles className="w-4 h-4 text-blue-700 shrink-0" />
+            <div className="flex items-center gap-2 text-xs text-[#F6F8FC] rv-badge-blue rounded-xl px-3.5 py-2.5">
+              <Sparkles className="w-4 h-4 text-[#2789D8] shrink-0" />
               <span>Tip: Trigger Boost (Shift) to outrun incoming enemy barrages and hit race gates faster.</span>
             </div>
           </div>

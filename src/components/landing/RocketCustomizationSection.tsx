@@ -104,54 +104,59 @@ export const RocketCustomizationSection: React.FC<{
     ctrl.update();
   };
 
+  const optionCardClass = (selected: boolean) =>
+    selected
+      ? 'bg-[#F4A12F]/14 border-[#F4A12F] text-[#F6F8FC] shadow-[0_0_16px_rgba(244,161,47,0.16)]'
+      : 'bg-[#0B1220] border-[#293A54] text-[#9FB0C7] hover:border-[#2789D8] hover:text-[#F6F8FC]';
+
   return (
     <section
       id="customize"
       ref={sectionRef}
-      className="relative scroll-mt-16 w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#FFFFFF] border-t border-[#E1E7EF]"
+      className="relative scroll-mt-16 w-full py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#0B1220] border-t border-[#293A54]"
     >
       <div className="max-w-7xl mx-auto space-y-10">
         {/* Heading */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2.5">
-            <div className="text-xs font-display font-bold tracking-[0.18em] text-[#D97706] uppercase">
+            <div className="text-xs font-display font-bold tracking-[0.18em] text-[#F4A12F] uppercase">
               Aerospace Engineering Dashboard
             </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#172033]">
+            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#F6F8FC]">
               BUILD YOUR LEGEND
             </h2>
-            <p className="text-sm sm:text-base text-[#687386] max-w-2xl">
+            <p className="text-sm sm:text-base text-[#9FB0C7] max-w-2xl">
               Design your rocket. Choose your technology. Every change updates the live 3D spacecraft model and carries straight into gameplay.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FFF1DD] border border-[#F39A32]/35 text-xs font-bold text-[#D97706]">
-              <Coins className="w-4 h-4 text-[#F39A32]" /> {coins.toLocaleString()} Credits
+            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl rv-badge-orange font-display text-xs font-bold">
+              <Coins className="w-4 h-4 text-[#F4A12F]" /> {coins.toLocaleString()} Credits
             </div>
             <button
               type="button"
               onClick={onOpenGarage}
-              className="px-4 py-2 rounded-xl rv-btn-secondary text-xs font-semibold"
+              className="px-4 py-2 rounded-xl rv-btn-secondary text-xs"
             >
               Open Hangar Garage
             </button>
             <button
               type="button"
               onClick={onOpenFullLab}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl rv-btn-outline-accent text-xs font-semibold"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl rv-btn-blue text-xs"
             >
-              <Maximize2 className="w-3.5 h-3.5" /> Full-Screen Lab
+              <Maximize2 className="w-3.5 h-3.5 text-[#2789D8]" /> Full-Screen Lab
             </button>
           </div>
         </div>
 
-        {/* 3-Column White Aerospace Studio */}
+        {/* 3-Column ORBITRON Aerospace Studio */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* LEFT: Categories Panel */}
           <div className="lg:col-span-3 rv-card rounded-2xl p-4 flex flex-col justify-between gap-4">
             <div className="space-y-1.5">
-              <div className="px-2 py-1 text-[11px] font-display font-bold tracking-wider text-[#687386] uppercase">
+              <div className="px-2 py-1 text-[11px] font-display font-bold tracking-wider text-[#657386] uppercase">
                 Customization Modules
               </div>
               {CATEGORIES.map((cat) => {
@@ -166,22 +171,22 @@ export const RocketCustomizationSection: React.FC<{
                     }}
                     className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl border text-left transition ${
                       active
-                        ? 'bg-[#FFF1DD] border-[#F39A32] text-[#172033]'
-                        : 'bg-[#FFFFFF] border-[#E1E7EF] text-[#687386] hover:bg-[#F7F9FC] hover:text-[#172033]'
+                        ? 'bg-[#F4A12F]/14 border-[#F4A12F] text-[#F6F8FC]'
+                        : 'bg-[#0B1220] border-[#293A54] text-[#9FB0C7] hover:border-[#2789D8] hover:text-[#F6F8FC]'
                     }`}
                   >
                     <span
                       className={`p-2 rounded-lg shrink-0 ${
-                        active ? 'bg-[#F39A32] text-white' : 'bg-[#F1F4F8] text-[#172033]'
+                        active ? 'bg-[#F4A12F] text-[#0B1220]' : 'bg-[#131F33] text-[#2789D8]'
                       }`}
                     >
                       {cat.icon}
                     </span>
                     <div className="min-w-0">
-                      <div className="font-display text-xs font-bold text-[#172033] truncate">
+                      <div className="font-display text-xs font-bold text-[#F6F8FC] truncate">
                         {cat.label}
                       </div>
-                      <div className="text-[11px] text-[#687386] truncate">{cat.sub}</div>
+                      <div className="text-[11px] text-[#657386] truncate">{cat.sub}</div>
                     </div>
                   </button>
                 );
@@ -189,11 +194,11 @@ export const RocketCustomizationSection: React.FC<{
             </div>
 
             {/* Craft Name + Apply / Reset */}
-            <div className="pt-4 border-t border-[#E1E7EF] space-y-2.5">
+            <div className="pt-4 border-t border-[#293A54] space-y-2.5">
               <div>
                 <label
                   htmlFor="landing-rocket-name"
-                  className="block text-[11px] font-semibold text-[#687386] mb-1 uppercase tracking-wider"
+                  className="block text-[11px] font-semibold text-[#657386] mb-1 uppercase tracking-wider"
                 >
                   Craft Designation
                 </label>
@@ -204,7 +209,7 @@ export const RocketCustomizationSection: React.FC<{
                   value={draftRocket.name}
                   onChange={(e) => setDraftRocket({ name: e.target.value })}
                   placeholder="Rocket Name..."
-                  className="w-full px-3 py-2 rounded-xl bg-[#F7F9FC] border border-[#E1E7EF] focus:border-[#F39A32] focus:bg-[#FFFFFF] focus:outline-none text-sm text-[#172033] font-semibold"
+                  className="w-full px-3 py-2 rounded-xl bg-[#0B1220] border border-[#293A54] focus:border-[#2789D8] focus:outline-none text-sm text-[#F6F8FC] font-semibold"
                 />
               </div>
 
@@ -212,14 +217,14 @@ export const RocketCustomizationSection: React.FC<{
                 <button
                   type="button"
                   onClick={handleApplyAndEquip}
-                  className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-display text-xs font-bold tracking-wider rv-btn-primary"
+                  className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs tracking-wider rv-btn-primary"
                 >
                   <Check className="w-4 h-4" /> APPLY &amp; EQUIP
                 </button>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl rv-btn-secondary text-xs font-semibold"
+                  className="flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl rv-btn-secondary text-xs"
                   title="Reset customization"
                 >
                   <RotateCcw className="w-4 h-4" /> Reset
@@ -228,8 +233,8 @@ export const RocketCustomizationSection: React.FC<{
             </div>
           </div>
 
-          {/* CENTER: Light Aerospace 3D Preview Bay */}
-          <div className="lg:col-span-5 relative min-h-[390px] sm:min-h-[480px] rounded-2xl overflow-hidden bg-[#F1F4F8] border border-[#E1E7EF] shadow-[inset_0_2px_12px_rgba(23,32,51,0.04)] flex flex-col">
+          {/* CENTER: Deep Space Navy 3D Preview Bay */}
+          <div className="lg:col-span-5 relative min-h-[390px] sm:min-h-[480px] rounded-2xl overflow-hidden bg-[#0E1729] border border-[#293A54] shadow-[inset_0_2px_20px_rgba(4,9,20,0.6)] flex flex-col">
             <div className="relative flex-1 min-h-[330px]">
               {inView ? (
                 <RocketPreviewCanvas
@@ -237,19 +242,19 @@ export const RocketCustomizationSection: React.FC<{
                   boosting={boosting}
                   autoRotate={autoRotate}
                   interactive={true}
-                  lightBackdrop={true}
+                  lightBackdrop={false}
                   controlsRef={controlsRef}
                   quality={effectiveQuality}
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center bg-[#F1F4F8] text-xs font-display font-semibold tracking-wider text-[#687386]">
-                  INITIALIZING 3D HANGAR...
+                <div className="w-full h-full flex items-center justify-center bg-[#0B1220] text-xs font-display font-semibold tracking-wider text-[#657386]">
+                  INITIALIZING ORBITRON 3D HANGAR...
                 </div>
               )}
 
-              {/* Light Spec Card */}
-              <div className="absolute top-3 left-3 w-48 sm:w-52 rounded-xl bg-[#FFFFFF]/95 backdrop-blur-sm border border-[#E1E7EF] shadow-sm p-3 pointer-events-none">
-                <div className="font-display text-xs font-bold text-[#172033] truncate mb-2">
+              {/* Telemetry Spec Card */}
+              <div className="absolute top-3 left-3 w-48 sm:w-52 rounded-xl bg-[#131F33]/92 backdrop-blur-md border border-[#293A54] shadow-lg p-3 pointer-events-none">
+                <div className="font-display text-xs font-bold text-[#F6F8FC] truncate mb-2">
                   {draftRocket.name || 'CUSTOM CRAFT'}
                 </div>
                 {(
@@ -261,13 +266,13 @@ export const RocketCustomizationSection: React.FC<{
                   ] as const
                 ).map(([label, val]) => (
                   <div key={label} className="mb-1.5 last:mb-0">
-                    <div className="flex justify-between text-[11px] text-[#687386]">
+                    <div className="flex justify-between text-[11px] text-[#9FB0C7]">
                       <span>{label}</span>
-                      <span className="font-bold text-[#172033]">{val}</span>
+                      <span className="font-display font-bold text-[#F6F8FC]">{val}</span>
                     </div>
-                    <div className="h-1.5 rounded-full bg-[#EEF2F7] overflow-hidden">
+                    <div className="h-1.5 rounded-full bg-[#0B1220] border border-[#293A54]/60 overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-[#F39A32] to-[#E5B45B] transition-all duration-300"
+                        className="h-full bg-gradient-to-r from-[#2789D8] to-[#F4A12F] transition-all duration-300"
                         style={{ width: `${val}%` }}
                       />
                     </div>
@@ -276,7 +281,7 @@ export const RocketCustomizationSection: React.FC<{
               </div>
 
               {toast && (
-                <div className="absolute top-3 right-3 z-20 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-semibold shadow-md max-w-[220px]">
+                <div className="absolute top-3 right-3 z-20 px-3 py-1.5 rounded-xl rv-badge-green text-xs font-semibold shadow-md max-w-[220px]">
                   {toast}
                 </div>
               )}
@@ -287,7 +292,7 @@ export const RocketCustomizationSection: React.FC<{
                   <button
                     type="button"
                     onClick={() => handleZoom(0.82)}
-                    className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E1E7EF] hover:border-[#F39A32] text-[#172033] shadow-sm transition"
+                    className="p-2 rounded-lg bg-[#131F33] border border-[#293A54] hover:border-[#2789D8] text-[#F6F8FC] shadow-sm transition"
                     title="Zoom In"
                     aria-label="Zoom In"
                   >
@@ -296,7 +301,7 @@ export const RocketCustomizationSection: React.FC<{
                   <button
                     type="button"
                     onClick={() => handleZoom(1.22)}
-                    className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E1E7EF] hover:border-[#F39A32] text-[#172033] shadow-sm transition"
+                    className="p-2 rounded-lg bg-[#131F33] border border-[#293A54] hover:border-[#2789D8] text-[#F6F8FC] shadow-sm transition"
                     title="Zoom Out"
                     aria-label="Zoom Out"
                   >
@@ -307,8 +312,8 @@ export const RocketCustomizationSection: React.FC<{
                     onClick={() => setAutoRotate((r) => !r)}
                     className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border shadow-sm transition ${
                       autoRotate
-                        ? 'bg-[#FFF1DD] border-[#F39A32] text-[#D97706]'
-                        : 'bg-[#FFFFFF] border-[#E1E7EF] text-[#687386]'
+                        ? 'rv-badge-blue'
+                        : 'bg-[#131F33] border-[#293A54] text-[#657386]'
                     }`}
                   >
                     Auto-Rotate: {autoRotate ? 'ON' : 'OFF'}
@@ -318,10 +323,10 @@ export const RocketCustomizationSection: React.FC<{
                 <button
                   type="button"
                   onClick={() => setBoosting((b) => !b)}
-                  className={`px-3 py-1.5 rounded-lg text-[11px] font-bold border shadow-sm transition ${
+                  className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold border shadow-sm transition ${
                     boosting
-                      ? 'bg-[#F39A32] border-[#D97706] text-white'
-                      : 'bg-[#FFFFFF] border-[#E1E7EF] text-[#172033] hover:border-[#F39A32]'
+                      ? 'bg-[#F4A12F] border-[#F4A12F] text-[#0B1220]'
+                      : 'bg-[#131F33] border-[#293A54] text-[#F6F8FC] hover:border-[#F4A12F]'
                   }`}
                 >
                   {boosting ? 'Afterburner: MAX' : 'Test Thrusters'}
@@ -329,9 +334,9 @@ export const RocketCustomizationSection: React.FC<{
               </div>
             </div>
 
-            <div className="px-4 py-2.5 border-t border-[#E1E7EF] bg-[#FFFFFF] flex items-center justify-between text-[11px] text-[#687386]">
+            <div className="px-4 py-2.5 border-t border-[#293A54] bg-[#131F33] flex items-center justify-between text-[11px] text-[#657386]">
               <span>Interactive 3D Studio — Drag to rotate, scroll to zoom</span>
-              <span className="text-[#D97706] font-bold uppercase">{draftRocket.bodyMaterial}</span>
+              <span className="font-display text-[#F4A12F] font-bold uppercase">{draftRocket.bodyMaterial}</span>
             </div>
           </div>
 
@@ -341,7 +346,7 @@ export const RocketCustomizationSection: React.FC<{
               {activeCategory === 'body' && (
                 <>
                   <div>
-                    <h3 className="font-display text-xs font-bold tracking-wider text-[#687386] uppercase mb-2.5">
+                    <h3 className="font-display text-xs font-bold tracking-wider text-[#2789D8] uppercase mb-2.5">
                       Body Architecture
                     </h3>
                     <div className="grid grid-cols-2 gap-2.5">
@@ -357,21 +362,19 @@ export const RocketCustomizationSection: React.FC<{
                           key={val}
                           type="button"
                           onClick={() => setDraftRocket({ bodyShape: val })}
-                          className={`p-3 rounded-xl border text-left transition ${
+                          className={`p-3 rounded-xl border text-left transition ${optionCardClass(
                             draftRocket.bodyShape === val
-                              ? 'bg-[#FFF1DD] border-[#F39A32] text-[#172033]'
-                              : 'bg-[#F7F9FC] border-[#E1E7EF] text-[#172033] hover:border-[#F39A32]/60'
-                          }`}
+                          )}`}
                         >
-                          <div className="text-xs font-bold">{label}</div>
-                          <div className="text-[11px] text-[#687386] mt-0.5">{desc}</div>
+                          <div className="text-xs font-bold text-[#F6F8FC]">{label}</div>
+                          <div className="text-[11px] text-[#657386] mt-0.5">{desc}</div>
                         </button>
                       ))}
                     </div>
                   </div>
 
                   <div>
-                    <h3 className="font-display text-xs font-bold tracking-wider text-[#687386] uppercase mb-2">
+                    <h3 className="font-display text-xs font-bold tracking-wider text-[#2789D8] uppercase mb-2">
                       Fuselage Length
                     </h3>
                     <div className="grid grid-cols-3 gap-2">
@@ -386,21 +389,19 @@ export const RocketCustomizationSection: React.FC<{
                           key={val}
                           type="button"
                           onClick={() => setDraftRocket({ bodyLength: val })}
-                          className={`p-2.5 rounded-xl border text-center transition ${
+                          className={`p-2.5 rounded-xl border text-center transition ${optionCardClass(
                             draftRocket.bodyLength === val
-                              ? 'bg-[#FFF1DD] border-[#F39A32] text-[#D97706]'
-                              : 'bg-[#F7F9FC] border-[#E1E7EF] text-[#172033]'
-                          }`}
+                          )}`}
                         >
-                          <div className="text-xs font-bold">{label}</div>
-                          <div className="text-[10px] text-[#687386]">{sub}</div>
+                          <div className="text-xs font-bold text-[#F6F8FC]">{label}</div>
+                          <div className="text-[10px] text-[#657386]">{sub}</div>
                         </button>
                       ))}
                     </div>
                   </div>
 
                   <div>
-                    <h3 className="font-display text-xs font-bold tracking-wider text-[#687386] uppercase mb-2">
+                    <h3 className="font-display text-xs font-bold tracking-wider text-[#2789D8] uppercase mb-2">
                       Surface Material
                     </h3>
                     <div className="grid grid-cols-2 gap-2">
@@ -416,11 +417,9 @@ export const RocketCustomizationSection: React.FC<{
                           key={val}
                           type="button"
                           onClick={() => setDraftRocket({ bodyMaterial: val })}
-                          className={`p-2.5 rounded-xl border text-xs font-semibold transition ${
+                          className={`p-2.5 rounded-xl border text-xs font-semibold transition ${optionCardClass(
                             draftRocket.bodyMaterial === val
-                              ? 'bg-[#FFF1DD] border-[#F39A32] text-[#D97706]'
-                              : 'bg-[#F7F9FC] border-[#E1E7EF] text-[#172033]'
-                          }`}
+                          )}`}
                         >
                           {label}
                         </button>
@@ -433,7 +432,7 @@ export const RocketCustomizationSection: React.FC<{
               {activeCategory === 'color' && (
                 <>
                   <div>
-                    <h3 className="font-display text-xs font-bold tracking-wider text-[#687386] uppercase mb-2.5">
+                    <h3 className="font-display text-xs font-bold tracking-wider text-[#2789D8] uppercase mb-2.5">
                       Aerospace Livery Presets
                     </h3>
                     <div className="grid grid-cols-3 gap-2">
@@ -446,14 +445,12 @@ export const RocketCustomizationSection: React.FC<{
                             onClick={() =>
                               setDraftRocket({ color: c.hex, accentColor: c.accent })
                             }
-                            className={`flex items-center gap-2 p-2.5 rounded-xl border text-left transition ${
+                            className={`flex items-center gap-2 p-2.5 rounded-xl border text-left transition ${optionCardClass(
                               selected
-                                ? 'bg-[#FFF1DD] border-[#F39A32] text-[#172033]'
-                                : 'bg-[#F7F9FC] border-[#E1E7EF] text-[#172033] hover:border-[#F39A32]/60'
-                            }`}
+                            )}`}
                           >
                             <span
-                              className="w-4 h-4 rounded-full shrink-0 border border-slate-300"
+                              className="w-4 h-4 rounded-full shrink-0 border border-[#293A54]"
                               style={{ backgroundColor: c.hex }}
                             />
                             <span className="text-[11px] font-semibold truncate">{c.name}</span>
@@ -464,28 +461,28 @@ export const RocketCustomizationSection: React.FC<{
                   </div>
 
                   <div className="grid grid-cols-2 gap-3 pt-2">
-                    <label className="p-3 rounded-xl bg-[#F7F9FC] border border-[#E1E7EF] block">
-                      <span className="text-[11px] font-medium text-[#687386] block mb-1.5">Custom Hull Colour</span>
+                    <label className="p-3 rounded-xl bg-[#0B1220] border border-[#293A54] block">
+                      <span className="text-[11px] font-medium text-[#657386] block mb-1.5">Custom Hull Colour</span>
                       <div className="flex items-center gap-2">
                         <input
                           type="color"
                           value={draftRocket.color}
                           onChange={(e) => setDraftRocket({ color: e.target.value })}
-                          className="w-9 h-7 rounded bg-transparent cursor-pointer border border-[#E1E7EF]"
+                          className="w-9 h-7 rounded bg-transparent cursor-pointer border border-[#293A54]"
                         />
-                        <span className="text-xs font-mono text-[#172033]">{draftRocket.color}</span>
+                        <span className="text-xs font-mono text-[#F6F8FC]">{draftRocket.color}</span>
                       </div>
                     </label>
-                    <label className="p-3 rounded-xl bg-[#F7F9FC] border border-[#E1E7EF] block">
-                      <span className="text-[11px] font-medium text-[#687386] block mb-1.5">Accent Trim</span>
+                    <label className="p-3 rounded-xl bg-[#0B1220] border border-[#293A54] block">
+                      <span className="text-[11px] font-medium text-[#657386] block mb-1.5">Accent Trim</span>
                       <div className="flex items-center gap-2">
                         <input
                           type="color"
                           value={draftRocket.accentColor}
                           onChange={(e) => setDraftRocket({ accentColor: e.target.value })}
-                          className="w-9 h-7 rounded bg-transparent cursor-pointer border border-[#E1E7EF]"
+                          className="w-9 h-7 rounded bg-transparent cursor-pointer border border-[#293A54]"
                         />
-                        <span className="text-xs font-mono text-[#172033]">
+                        <span className="text-xs font-mono text-[#F6F8FC]">
                           {draftRocket.accentColor}
                         </span>
                       </div>
@@ -496,7 +493,7 @@ export const RocketCustomizationSection: React.FC<{
 
               {activeCategory === 'engine' && (
                 <div className="space-y-2.5">
-                  <h3 className="font-display text-xs font-bold tracking-wider text-[#687386] uppercase mb-2">
+                  <h3 className="font-display text-xs font-bold tracking-wider text-[#2789D8] uppercase mb-2">
                     Propulsion Configuration
                   </h3>
                   {(
@@ -512,14 +509,12 @@ export const RocketCustomizationSection: React.FC<{
                       key={val}
                       type="button"
                       onClick={() => setDraftRocket({ engineType: val })}
-                      className={`w-full p-3 rounded-xl border text-left transition ${
+                      className={`w-full p-3 rounded-xl border text-left transition ${optionCardClass(
                         draftRocket.engineType === val
-                          ? 'bg-[#FFF1DD] border-[#F39A32] text-[#172033]'
-                          : 'bg-[#F7F9FC] border-[#E1E7EF] text-[#172033] hover:border-[#F39A32]/60'
-                      }`}
+                      )}`}
                     >
-                      <div className="text-xs font-bold">{label}</div>
-                      <div className="text-[11px] text-[#687386] mt-0.5">{desc}</div>
+                      <div className="text-xs font-bold text-[#F6F8FC]">{label}</div>
+                      <div className="text-[11px] text-[#657386] mt-0.5">{desc}</div>
                     </button>
                   ))}
                 </div>
@@ -527,7 +522,7 @@ export const RocketCustomizationSection: React.FC<{
 
               {activeCategory === 'wings' && (
                 <div className="space-y-2.5">
-                  <h3 className="font-display text-xs font-bold tracking-wider text-[#687386] uppercase mb-2">
+                  <h3 className="font-display text-xs font-bold tracking-wider text-[#2789D8] uppercase mb-2">
                     Wing &amp; Stabilizer Design
                   </h3>
                   {(
@@ -542,14 +537,12 @@ export const RocketCustomizationSection: React.FC<{
                       key={val}
                       type="button"
                       onClick={() => setDraftRocket({ wingType: val })}
-                      className={`w-full p-3 rounded-xl border text-left transition ${
+                      className={`w-full p-3 rounded-xl border text-left transition ${optionCardClass(
                         draftRocket.wingType === val
-                          ? 'bg-[#FFF1DD] border-[#F39A32] text-[#172033]'
-                          : 'bg-[#F7F9FC] border-[#E1E7EF] text-[#172033] hover:border-[#F39A32]/60'
-                      }`}
+                      )}`}
                     >
-                      <div className="text-xs font-bold">{label}</div>
-                      <div className="text-[11px] text-[#687386] mt-0.5">{desc}</div>
+                      <div className="text-xs font-bold text-[#F6F8FC]">{label}</div>
+                      <div className="text-[11px] text-[#657386] mt-0.5">{desc}</div>
                     </button>
                   ))}
                 </div>
@@ -557,7 +550,7 @@ export const RocketCustomizationSection: React.FC<{
 
               {activeCategory === 'nose' && (
                 <div className="space-y-2.5">
-                  <h3 className="font-display text-xs font-bold tracking-wider text-[#687386] uppercase mb-2">
+                  <h3 className="font-display text-xs font-bold tracking-wider text-[#2789D8] uppercase mb-2">
                     Nose Cone Fairing
                   </h3>
                   {(
@@ -571,14 +564,12 @@ export const RocketCustomizationSection: React.FC<{
                       key={val}
                       type="button"
                       onClick={() => setDraftRocket({ noseType: val })}
-                      className={`w-full p-3 rounded-xl border text-left transition ${
+                      className={`w-full p-3 rounded-xl border text-left transition ${optionCardClass(
                         draftRocket.noseType === val
-                          ? 'bg-[#FFF1DD] border-[#F39A32] text-[#172033]'
-                          : 'bg-[#F7F9FC] border-[#E1E7EF] text-[#172033] hover:border-[#F39A32]/60'
-                      }`}
+                      )}`}
                     >
-                      <div className="text-xs font-bold">{label}</div>
-                      <div className="text-[11px] text-[#687386] mt-0.5">{desc}</div>
+                      <div className="text-xs font-bold text-[#F6F8FC]">{label}</div>
+                      <div className="text-[11px] text-[#657386] mt-0.5">{desc}</div>
                     </button>
                   ))}
                 </div>
@@ -587,14 +578,14 @@ export const RocketCustomizationSection: React.FC<{
               {activeCategory === 'effects' && (
                 <div className="space-y-4">
                   <div>
-                    <h3 className="font-display text-xs font-bold tracking-wider text-[#687386] uppercase mb-2">
+                    <h3 className="font-display text-xs font-bold tracking-wider text-[#2789D8] uppercase mb-2">
                       Exhaust Plasma Signature
                     </h3>
                     <div className="grid grid-cols-3 gap-2">
                       {(
                         [
-                          ['blue', 'Blue Exhaust', '#0284c7'],
-                          ['orange', 'Orange Exhaust', '#f39a32'],
+                          ['blue', 'Blue Exhaust', '#2789D8'],
+                          ['orange', 'Orange Exhaust', '#F4A12F'],
                           ['purple', 'Purple Exhaust', '#9333ea'],
                         ] as Array<[FlameColor, string, string]>
                       ).map(([val, label, colorHex]) => (
@@ -602,11 +593,9 @@ export const RocketCustomizationSection: React.FC<{
                           key={val}
                           type="button"
                           onClick={() => setDraftRocket({ flameColor: val })}
-                          className={`p-3 rounded-xl border text-center transition ${
+                          className={`p-3 rounded-xl border text-center transition ${optionCardClass(
                             draftRocket.flameColor === val
-                              ? 'bg-[#FFF1DD] border-[#F39A32] text-[#D97706]'
-                              : 'bg-[#F7F9FC] border-[#E1E7EF] text-[#172033]'
-                          }`}
+                          )}`}
                         >
                           <span
                             className="w-5 h-5 rounded-full mx-auto block mb-1.5"
@@ -619,31 +608,31 @@ export const RocketCustomizationSection: React.FC<{
                   </div>
 
                   <div className="space-y-2.5">
-                    <h3 className="font-display text-xs font-bold tracking-wider text-[#687386] uppercase">
+                    <h3 className="font-display text-xs font-bold tracking-wider text-[#2789D8] uppercase">
                       Particle &amp; Shield FX
                     </h3>
-                    <label className="flex items-center justify-between p-3 rounded-xl bg-[#F7F9FC] border border-[#E1E7EF] cursor-pointer">
+                    <label className="flex items-center justify-between p-3 rounded-xl bg-[#0B1220] border border-[#293A54] cursor-pointer">
                       <div>
-                        <div className="text-xs font-bold text-[#172033]">Exhaust Particle Trails</div>
-                        <div className="text-[11px] text-[#687386]">Dynamic glowing exhaust plume</div>
+                        <div className="text-xs font-bold text-[#F6F8FC]">Exhaust Particle Trails</div>
+                        <div className="text-[11px] text-[#657386]">Dynamic glowing exhaust plume</div>
                       </div>
                       <input
                         type="checkbox"
                         checked={draftRocket.particleTrails}
                         onChange={(e) => setDraftRocket({ particleTrails: e.target.checked })}
-                        className="w-4 h-4 accent-[#F39A32]"
+                        className="w-4 h-4 accent-[#F4A12F]"
                       />
                     </label>
-                    <label className="flex items-center justify-between p-3 rounded-xl bg-[#F7F9FC] border border-[#E1E7EF] cursor-pointer">
+                    <label className="flex items-center justify-between p-3 rounded-xl bg-[#0B1220] border border-[#293A54] cursor-pointer">
                       <div>
-                        <div className="text-xs font-bold text-[#172033]">Energy Shield Aura</div>
-                        <div className="text-[11px] text-[#687386]">Geodesic deflector field shell</div>
+                        <div className="text-xs font-bold text-[#F6F8FC]">Energy Shield Aura</div>
+                        <div className="text-[11px] text-[#657386]">Geodesic deflector field shell</div>
                       </div>
                       <input
                         type="checkbox"
                         checked={draftRocket.energyAura}
                         onChange={(e) => setDraftRocket({ energyAura: e.target.checked })}
-                        className="w-4 h-4 accent-[#F39A32]"
+                        className="w-4 h-4 accent-[#F4A12F]"
                       />
                     </label>
                   </div>
@@ -653,13 +642,13 @@ export const RocketCustomizationSection: React.FC<{
               {activeCategory === 'equipment' && (
                 <div className="space-y-4">
                   <div>
-                    <h3 className="font-display text-xs font-bold tracking-wider text-[#687386] uppercase mb-2">
+                    <h3 className="font-display text-xs font-bold tracking-wider text-[#2789D8] uppercase mb-2">
                       Weapon Systems
                     </h3>
                     <div className="grid grid-cols-2 gap-2">
                       {(
                         [
-                          ['laser', 'Laser Cannon', 'Rapid cyan pulse'],
+                          ['laser', 'Laser Cannon', 'Rapid pulse beam'],
                           ['dual_laser', 'Dual Lasers', 'Twin synchronized'],
                           ['plasma', 'Plasma Cannon', 'Heavy impact bolts'],
                           ['energy_blaster', 'Energy Blasters', 'Triple spread array'],
@@ -669,21 +658,19 @@ export const RocketCustomizationSection: React.FC<{
                           key={val}
                           type="button"
                           onClick={() => setDraftRocket({ weaponType: val })}
-                          className={`p-2.5 rounded-xl border text-left transition ${
+                          className={`p-2.5 rounded-xl border text-left transition ${optionCardClass(
                             draftRocket.weaponType === val
-                              ? 'bg-[#FFF1DD] border-[#F39A32] text-[#172033]'
-                              : 'bg-[#F7F9FC] border-[#E1E7EF] text-[#172033]'
-                          }`}
+                          )}`}
                         >
-                          <div className="text-xs font-bold">{label}</div>
-                          <div className="text-[10px] text-[#687386]">{sub}</div>
+                          <div className="text-xs font-bold text-[#F6F8FC]">{label}</div>
+                          <div className="text-[10px] text-[#657386]">{sub}</div>
                         </button>
                       ))}
                     </div>
                   </div>
 
                   <div>
-                    <h3 className="font-display text-xs font-bold tracking-wider text-[#687386] uppercase mb-2">
+                    <h3 className="font-display text-xs font-bold tracking-wider text-[#2789D8] uppercase mb-2">
                       Armour, Shields &amp; Upgrades
                     </h3>
                     <div className="space-y-2">
@@ -697,17 +684,17 @@ export const RocketCustomizationSection: React.FC<{
                         return (
                           <div
                             key={key}
-                            className="p-2.5 rounded-xl bg-[#F7F9FC] border border-[#E1E7EF] flex items-center justify-between gap-2"
+                            className="p-2.5 rounded-xl bg-[#0B1220] border border-[#293A54] flex items-center justify-between gap-2"
                           >
                             <div className="min-w-0">
-                              <div className="text-xs font-bold text-[#172033] flex items-center gap-1.5">
-                                <Zap className="w-3.5 h-3.5 text-[#F39A32]" />
+                              <div className="text-xs font-bold text-[#F6F8FC] flex items-center gap-1.5">
+                                <Zap className="w-3.5 h-3.5 text-[#F4A12F]" />
                                 <span className="truncate">{def.name}</span>
-                                <span className="text-[10px] text-[#687386]">
+                                <span className="text-[10px] font-display text-[#657386]">
                                   L{level}/{def.maxLevel}
                                 </span>
                               </div>
-                              <div className="text-[10px] text-[#687386]">{def.unitLabel} / lvl</div>
+                              <div className="text-[10px] text-[#657386]">{def.unitLabel} / lvl</div>
                             </div>
                             <button
                               type="button"
@@ -717,12 +704,12 @@ export const RocketCustomizationSection: React.FC<{
                                   showToast(`${def.name} upgraded to LVL ${level + 1}!`);
                                 }
                               }}
-                              className={`px-2.5 py-1.5 rounded-lg text-[10px] font-display font-bold shrink-0 transition ${
+                              className={`px-2.5 py-1.5 rounded-lg text-[10px] font-semibold shrink-0 transition ${
                                 maxed
-                                  ? 'bg-emerald-50 border border-emerald-200 text-emerald-700'
+                                  ? 'rv-badge-green'
                                   : canAfford
                                   ? 'rv-btn-primary'
-                                  : 'bg-[#EEF2F7] border border-[#E1E7EF] text-[#94a3b8] cursor-not-allowed'
+                                  : 'bg-[#131F33] border border-[#293A54] text-[#657386] cursor-not-allowed'
                               }`}
                             >
                               {maxed ? 'MAX' : `${cost} CR`}
@@ -736,15 +723,15 @@ export const RocketCustomizationSection: React.FC<{
               )}
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[#E1E7EF] text-[11px] text-[#687386] flex flex-wrap gap-x-3 gap-y-1">
+            <div className="mt-4 pt-3 border-t border-[#293A54] text-[11px] text-[#657386] flex flex-wrap gap-x-3 gap-y-1">
               <span>
-                Engine: <strong className="text-[#172033] uppercase">{draftRocket.engineType}</strong>
+                Engine: <strong className="font-display text-[#F6F8FC] uppercase">{draftRocket.engineType}</strong>
               </span>
               <span>
-                Wings: <strong className="text-[#172033] uppercase">{draftRocket.wingType}</strong>
+                Wings: <strong className="font-display text-[#F6F8FC] uppercase">{draftRocket.wingType}</strong>
               </span>
               <span>
-                Weapon: <strong className="text-[#172033] uppercase">{draftRocket.weaponType}</strong>
+                Weapon: <strong className="font-display text-[#F6F8FC] uppercase">{draftRocket.weaponType}</strong>
               </span>
             </div>
           </div>

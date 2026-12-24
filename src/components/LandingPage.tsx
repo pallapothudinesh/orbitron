@@ -74,7 +74,7 @@ export const LandingPage: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen w-full bg-[#FFFFFF] text-[#172033] flex flex-col">
+    <div className="min-h-screen w-full bg-[#0B1220] text-[#F6F8FC] flex flex-col">
       <LandingNavbar
         activeSection={activeSection}
         onNavigateSection={scrollToSection}

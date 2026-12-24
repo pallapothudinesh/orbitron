@@ -25,6 +25,7 @@ import {
 import { GAME_MODES, getGameModeById } from '../data/gameModes';
 import { ENVIRONMENT_META } from '../data/presets';
 import { useGameStore } from '../store/useGameStore';
+import { OrbitronLogo } from './OrbitronLogo';
 import { useMultiplayerStore } from '../store/useMultiplayerStore';
 import type { EnvironmentType } from '../types/game';
 import type {
@@ -182,6 +183,7 @@ export const MultiplayerMenu: React.FC = () => {
         {/* TOP HEADER */}
         <div className="flex flex-wrap items-center justify-between gap-4 glass-panel rounded-2xl p-4 md:p-5">
           <div className="flex items-center gap-3">
+            <OrbitronLogo size="sm" />
             <button
               onClick={goBackToHub}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-400 text-xs font-display font-bold text-slate-200 transition"
@@ -189,8 +191,8 @@ export const MultiplayerMenu: React.FC = () => {
               <ArrowLeft className="w-4 h-4" /> BACK
             </button>
             <div>
-              <h1 className="font-display text-xl md:text-2xl font-black tracking-wider text-cyan-300 neon-text-blue">
-                MULTIPLAYER COMMAND
+              <h1 className="font-display text-xl md:text-2xl font-bold tracking-wider text-[#F6F8FC]">
+                ORBITRON MULTIPLAYER
               </h1>
               <p className="text-xs text-slate-400">
                 Co-op & Competitive Starfighter Operations • Up to 8 Pilots per Sector

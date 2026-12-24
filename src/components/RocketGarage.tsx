@@ -3,6 +3,7 @@ import { ArrowLeft, Check, Coins, Edit3, Lock, Rocket, Trash2 } from 'lucide-rea
 import { PRESET_ROCKETS, computeRocketStats } from '../data/presets';
 import { useGameStore } from '../store/useGameStore';
 import { RocketPreviewCanvas } from '../three/RocketPreviewCanvas';
+import { OrbitronLogo } from './OrbitronLogo';
 
 export const RocketGarage: React.FC = () => {
   const coins = useGameStore((s) => s.coins);
@@ -26,9 +27,10 @@ export const RocketGarage: React.FC = () => {
   const cost = selectedRocket.unlockCost ?? 0;
 
   return (
-    <div className="w-full h-full flex flex-col bg-[#F7F9FC] text-[#172033] overflow-hidden">
-      <header className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-[#E1E7EF] bg-[#FFFFFF]">
+    <div className="w-full h-full flex flex-col bg-[#0B1220] text-[#F6F8FC] overflow-hidden">
+      <header className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-[#293A54] bg-[#0B1220]">
         <div className="flex items-center gap-3">
+          <OrbitronLogo size="sm" />
           <button
             onClick={goBackToHub}
             className="flex items-center gap-2 px-3.5 py-2 rounded-xl rv-btn-secondary text-sm font-semibold"
@@ -36,22 +38,22 @@ export const RocketGarage: React.FC = () => {
             <ArrowLeft className="w-4 h-4" /> Back
           </button>
           <div>
-            <h1 className="font-display text-xl font-bold tracking-tight text-[#172033]">
+            <h1 className="font-display text-xl font-bold tracking-tight text-[#F6F8FC]">
               ROCKET GARAGE
             </h1>
-            <p className="text-xs text-[#687386]">
+            <p className="text-xs text-[#9FB0C7]">
               Select, unlock, inspect, and deploy fleet &amp; custom-built spacecraft
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FFF1DD] border border-[#F39A32]/40 text-[#D97706] font-bold text-sm">
-            <Coins className="w-4 h-4 text-[#F39A32]" /> {coins.toLocaleString()} Credits
+          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl rv-badge-orange font-display font-bold text-sm">
+            <Coins className="w-4 h-4 text-[#F4A12F]" /> {coins.toLocaleString()} Credits
           </div>
           <button
             onClick={() => setScreen('lab')}
-            className="px-4 py-2 rounded-xl rv-btn-primary font-display font-bold text-xs tracking-wider"
+            className="px-4 py-2 rounded-xl rv-btn-primary text-xs tracking-wider"
           >
             + Build New Rocket
           </button>
@@ -60,9 +62,9 @@ export const RocketGarage: React.FC = () => {
 
       <div className="flex-1 flex flex-col lg:flex-row min-h-0">
         {/* LEFT ROSTER */}
-        <div className="w-full lg:w-[380px] border-b lg:border-b-0 lg:border-r border-[#E1E7EF] bg-[#FFFFFF] p-4 overflow-y-auto custom-scrollbar space-y-5 max-h-[42vh] lg:max-h-full">
+        <div className="w-full lg:w-[380px] border-b lg:border-b-0 lg:border-r border-[#293A54] bg-[#131F33] p-4 overflow-y-auto custom-scrollbar space-y-5 max-h-[42vh] lg:max-h-full">
           <div>
-            <h2 className="font-display text-xs font-bold tracking-wider text-[#687386] uppercase mb-2.5">
+            <h2 className="font-display text-xs font-bold tracking-wider text-[#657386] uppercase mb-2.5">
               Fleet Prototypes ({PRESET_ROCKETS.length})
             </h2>
             <div className="space-y-2">
@@ -76,31 +78,31 @@ export const RocketGarage: React.FC = () => {
                     onClick={() => setSelectedId(r.id)}
                     className={`w-full text-left p-3 rounded-xl border transition flex items-center justify-between ${
                       activeSel
-                        ? 'bg-[#FFF1DD] border-[#F39A32]'
-                        : 'bg-[#F7F9FC] border-[#E1E7EF] hover:border-[#F39A32]/60'
+                        ? 'bg-[#F4A12F]/14 border-[#F4A12F]'
+                        : 'bg-[#0B1220] border-[#293A54] hover:border-[#2789D8]'
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <span
-                        className="w-4 h-8 rounded-full border border-slate-300"
+                        className="w-4 h-8 rounded-full border border-[#293A54]"
                         style={{ backgroundColor: r.color }}
                       />
                       <div>
-                        <div className="font-semibold text-[#172033] flex items-center gap-2">
+                        <div className="font-semibold text-[#F6F8FC] flex items-center gap-2">
                           {r.name}
                           {equipped && (
-                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#DCEBFF] text-blue-800 font-bold">
+                            <span className="text-[10px] px-2 py-0.5 rounded-full rv-badge-blue font-bold">
                               EQUIPPED
                             </span>
                           )}
                         </div>
-                        <div className="text-xs text-[#687386] capitalize">
+                        <div className="text-xs text-[#657386] capitalize">
                           {r.bodyShape} • {r.weaponType.replace('_', ' ')}
                         </div>
                       </div>
                     </div>
                     {!unlocked && (
-                      <div className="flex items-center gap-1 text-xs text-[#D97706] font-bold">
+                      <div className="flex items-center gap-1 font-display text-xs text-[#F4A12F] font-bold">
                         <Lock className="w-3.5 h-3.5" /> {r.unlockCost}
                       </div>
                     )}
@@ -111,11 +113,11 @@ export const RocketGarage: React.FC = () => {
           </div>
 
           <div>
-            <h2 className="font-display text-xs font-bold tracking-wider text-[#687386] uppercase mb-2.5">
+            <h2 className="font-display text-xs font-bold tracking-wider text-[#657386] uppercase mb-2.5">
               Custom Builds ({savedRockets.length})
             </h2>
             {savedRockets.length === 0 ? (
-              <div className="p-4 rounded-xl border border-dashed border-[#CBD5E1] bg-[#F7F9FC] text-center text-xs text-[#687386]">
+              <div className="p-4 rounded-xl border border-dashed border-[#293A54] bg-[#0B1220] text-center text-xs text-[#657386]">
                 No custom rockets saved yet. Visit the Customization Lab to engineer your own!
               </div>
             ) : (
@@ -129,30 +131,30 @@ export const RocketGarage: React.FC = () => {
                       onClick={() => setSelectedId(r.id)}
                       className={`w-full text-left p-3 rounded-xl border transition flex items-center justify-between ${
                         activeSel
-                          ? 'bg-[#FFF1DD] border-[#F39A32]'
-                          : 'bg-[#F7F9FC] border-[#E1E7EF] hover:border-[#F39A32]/60'
+                          ? 'bg-[#F4A12F]/14 border-[#F4A12F]'
+                          : 'bg-[#0B1220] border-[#293A54] hover:border-[#2789D8]'
                       }`}
                     >
                       <div className="flex items-center gap-3">
                         <span
-                          className="w-4 h-8 rounded-full border border-slate-300"
+                          className="w-4 h-8 rounded-full border border-[#293A54]"
                           style={{ backgroundColor: r.color }}
                         />
                         <div>
-                          <div className="font-semibold text-[#172033] flex items-center gap-2">
+                          <div className="font-semibold text-[#F6F8FC] flex items-center gap-2">
                             {r.name}
                             {equipped && (
-                              <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#DCEBFF] text-blue-800 font-bold">
+                              <span className="text-[10px] px-2 py-0.5 rounded-full rv-badge-blue font-bold">
                                 EQUIPPED
                               </span>
                             )}
                           </div>
-                          <div className="text-xs text-[#687386] capitalize">
+                          <div className="text-xs text-[#657386] capitalize">
                             Custom • {r.engineType.replace('_', ' ')} • {r.weaponType.replace('_', ' ')}
                           </div>
                         </div>
                       </div>
-                      <Rocket className="w-4 h-4 text-[#F39A32]" />
+                      <Rocket className="w-4 h-4 text-[#F4A12F]" />
                     </button>
                   );
                 })}
@@ -162,21 +164,21 @@ export const RocketGarage: React.FC = () => {
         </div>
 
         {/* RIGHT 3D VIEWER + ACTIONS */}
-        <div className="relative flex-1 min-h-[340px] bg-[#F1F4F8]">
+        <div className="relative flex-1 min-h-[340px] bg-[#0B1220]">
           <RocketPreviewCanvas
             rocket={selectedRocket}
             boosting={false}
             autoRotate={true}
             interactive={true}
-            lightBackdrop={true}
+            lightBackdrop={false}
           />
 
           <div className="absolute bottom-5 left-5 right-5 flex flex-col md:flex-row items-stretch md:items-end justify-between gap-4 pointer-events-none">
             <div className="rv-card rounded-2xl p-5 max-w-md pointer-events-auto">
-              <h3 className="font-display text-lg font-bold text-[#172033]">
+              <h3 className="font-display text-lg font-bold text-[#F6F8FC]">
                 {selectedRocket.name}
               </h3>
-              <p className="text-xs text-[#687386] mt-1">
+              <p className="text-xs text-[#9FB0C7] mt-1">
                 {selectedRocket.description ||
                   `Custom ${selectedRocket.bodyShape} chassis equipped with ${selectedRocket.weaponType.replace('_', ' ')} and ${selectedRocket.engineType.replace('_', ' ')} thrusters.`}
               </p>
@@ -192,10 +194,10 @@ export const RocketGarage: React.FC = () => {
                 ).map(([lbl, val]) => (
                   <div
                     key={lbl}
-                    className="bg-[#F7F9FC] rounded-xl p-2 text-center border border-[#E1E7EF]"
+                    className="bg-[#0B1220] rounded-xl p-2 text-center border border-[#293A54]"
                   >
-                    <div className="text-[10px] font-semibold text-[#687386]">{lbl}</div>
-                    <div className="font-display text-sm font-bold text-[#172033]">{val}</div>
+                    <div className="text-[10px] font-semibold text-[#657386]">{lbl}</div>
+                    <div className="font-display text-sm font-bold text-[#F6F8FC]">{val}</div>
                   </div>
                 ))}
               </div>
@@ -209,16 +211,16 @@ export const RocketGarage: React.FC = () => {
                       loadRocketIntoDraft(selectedRocket);
                       setScreen('lab');
                     }}
-                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl rv-btn-secondary font-semibold text-sm"
+                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl rv-btn-secondary text-sm"
                   >
-                    <Edit3 className="w-4 h-4 text-[#F39A32]" /> Edit in Lab
+                    <Edit3 className="w-4 h-4 text-[#F4A12F]" /> Edit in Lab
                   </button>
                   <button
                     onClick={() => {
                       deleteCustomRocket(selectedRocket.id);
                       setSelectedId('vanguard-x1');
                     }}
-                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 hover:bg-red-100 font-semibold text-sm transition"
+                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-red-950/70 border border-red-500/40 text-red-300 hover:bg-red-900/70 font-semibold text-sm transition"
                   >
                     <Trash2 className="w-4 h-4" /> Delete
                   </button>
@@ -229,10 +231,10 @@ export const RocketGarage: React.FC = () => {
                 <button
                   disabled={coins < cost}
                   onClick={() => unlockPresetRocket(selectedRocket.id)}
-                  className={`flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm transition ${
+                  className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm transition ${
                     coins >= cost
                       ? 'rv-btn-primary'
-                      : 'bg-[#EEF2F7] text-[#94a3b8] cursor-not-allowed border border-[#E1E7EF]'
+                      : 'bg-[#131F33] text-[#657386] cursor-not-allowed border border-[#293A54]'
                   }`}
                 >
                   <Lock className="w-4 h-4" /> Unlock ({cost} Credits)
@@ -240,14 +242,14 @@ export const RocketGarage: React.FC = () => {
               ) : isEquipped ? (
                 <button
                   onClick={() => setScreen('missions')}
-                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 font-bold text-sm hover:bg-emerald-100 transition"
+                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl rv-badge-green font-semibold text-sm hover:brightness-110 transition"
                 >
                   <Check className="w-4 h-4" /> Equipped — Select Mission
                 </button>
               ) : (
                 <button
                   onClick={() => equipRocket(selectedRocket.id)}
-                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl rv-btn-primary font-bold text-sm"
+                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl rv-btn-primary text-sm"
                 >
                   <Check className="w-4 h-4" /> Equip Rocket
                 </button>

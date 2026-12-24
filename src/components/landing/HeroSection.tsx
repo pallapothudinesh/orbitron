@@ -12,6 +12,7 @@ import {
 import { GAME_MODES, getGameModeById } from '../../data/gameModes';
 import { useGameStore } from '../../store/useGameStore';
 import { RocketPreviewCanvas } from '../../three/RocketPreviewCanvas';
+import { OrbitronWordmark } from '../OrbitronLogo';
 import { useInViewport } from './useInViewport';
 
 interface HeroSectionProps {
@@ -40,70 +41,70 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       id="hero"
       ref={heroRef}
-      className="relative min-h-[calc(100vh-4rem)] w-full flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#FFFFFF] via-[#F7F9FC] to-[#EEF2F7]"
+      className="relative min-h-[calc(100vh-4rem)] w-full flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0B1220] via-[#0E1729] to-[#0B1220]"
     >
-      {/* Subtle Light-Blue & Soft-Orange Atmospheric Details + Minimal Orbital Pattern */}
+      {/* Subtle Cosmic Blue & Rocket Orange Atmospheric Glows */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(circle at 76% 42%, rgba(220, 235, 255, 0.85), rgba(247, 249, 252, 0.1) 48%), radial-gradient(circle at 84% 72%, rgba(255, 241, 221, 0.85), transparent 36%), radial-gradient(circle at 12% 18%, rgba(255, 241, 221, 0.55), transparent 32%)',
+            'radial-gradient(circle at 74% 44%, rgba(39, 137, 216, 0.2), transparent 48%), radial-gradient(circle at 82% 70%, rgba(244, 161, 47, 0.14), transparent 36%), radial-gradient(circle at 14% 20%, rgba(39, 137, 216, 0.12), transparent 35%)',
         }}
       />
 
       <svg
         viewBox="0 0 1440 820"
-        className="absolute inset-0 w-full h-full pointer-events-none opacity-80"
+        className="absolute inset-0 w-full h-full pointer-events-none opacity-85"
         preserveAspectRatio="xMidYMid slice"
       >
         <defs>
-          <pattern id="rv-hero-grid" width="56" height="56" patternUnits="userSpaceOnUse">
-            <path d="M 56 0 L 0 0 0 56" fill="none" stroke="#E1E7EF" strokeWidth="0.8" />
+          <pattern id="orb-hero-grid" width="56" height="56" patternUnits="userSpaceOnUse">
+            <path d="M 56 0 L 0 0 0 56" fill="none" stroke="#293A54" strokeWidth="0.65" />
           </pattern>
         </defs>
-        <rect width="1440" height="820" fill="url(#rv-hero-grid)" opacity="0.45" />
-        {/* Clean Orbital Rings */}
-        <circle cx="1040" cy="400" r="240" fill="none" stroke="#C7CED8" strokeWidth="1" strokeDasharray="6 8" opacity="0.7" />
-        <circle cx="1040" cy="400" r="325" fill="none" stroke="#DCEBFF" strokeWidth="2.5" opacity="0.8" />
+        <rect width="1440" height="820" fill="url(#orb-hero-grid)" opacity="0.28" />
+        {/* Orbital Rings */}
+        <circle cx="1040" cy="400" r="240" fill="none" stroke="#293A54" strokeWidth="1.2" strokeDasharray="6 8" opacity="0.85" />
+        <circle cx="1040" cy="400" r="325" fill="none" stroke="#2789D8" strokeOpacity="0.28" strokeWidth="1.8" />
         <ellipse
           cx="1040"
           cy="400"
           rx="360"
           ry="132"
           fill="none"
-          stroke="#F39A32"
-          strokeOpacity="0.22"
+          stroke="#F4A12F"
+          strokeOpacity="0.28"
           strokeWidth="1.5"
           transform="rotate(-18 1040 400)"
         />
-        {/* Minimal Star Dots */}
-        <circle cx="180" cy="140" r="2.2" fill="#C7CED8" />
-        <circle cx="620" cy="120" r="2" fill="#F39A32" opacity="0.5" />
-        <circle cx="780" cy="640" r="2.5" fill="#93C5FD" opacity="0.65" />
-        <circle cx="1290" cy="180" r="2.4" fill="#F39A32" opacity="0.45" />
-        <circle cx="1340" cy="540" r="2" fill="#C7CED8" />
-        <circle cx="460" cy="690" r="2" fill="#C7CED8" />
+        {/* Star Dots */}
+        <circle cx="180" cy="140" r="2.1" fill="#657386" />
+        <circle cx="620" cy="120" r="2" fill="#F4A12F" opacity="0.7" />
+        <circle cx="780" cy="640" r="2.4" fill="#2789D8" opacity="0.75" />
+        <circle cx="1290" cy="180" r="2.2" fill="#F4A12F" opacity="0.65" />
+        <circle cx="1340" cy="540" r="1.8" fill="#F6F8FC" opacity="0.55" />
+        <circle cx="460" cy="690" r="2" fill="#657386" />
       </svg>
 
-      {/* Main Split Grid: Copy Left, Realistic 3D Rocket Right */}
+      {/* Main Split Grid: Brand & CTAs Left, Live 3D Rocket Right */}
       <div className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         {/* Left Content */}
         <div className="lg:col-span-6 space-y-6">
-          <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#F39A32]/35 bg-[#FFF1DD] text-xs font-semibold tracking-wide text-[#D97706]">
-            <Sparkles className="w-3.5 h-3.5 text-[#F39A32]" />
+          <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full rv-badge-blue text-xs font-display font-semibold tracking-wide">
+            <Sparkles className="w-3.5 h-3.5 text-[#F4A12F]" />
             <span>3D Aerospace Combat &amp; Customization Platform</span>
-            <span className="text-[#E5B45B]">•</span>
+            <span className="text-[#2789D8]">•</span>
             <span>{GAME_MODES.length} Playable Modes</span>
           </div>
 
           <div className="space-y-3">
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#172033] leading-[1.03]">
-              ROCKET<span className="text-[#F39A32]">VERSE</span>
+            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.03]">
+              <OrbitronWordmark className="tracking-tight" />
             </h1>
-            <p className="font-display text-base sm:text-xl font-semibold tracking-[0.08em] text-[#172033]/90 uppercase">
-              EXPLORE THE UNKNOWN. CONQUER THE GALAXY.
+            <p className="font-display text-base sm:text-xl font-semibold tracking-[0.12em] text-[#F6F8FC]/90 uppercase">
+              EXPLORE BEYOND. PLAY BEYOND.
             </p>
-            <p className="text-base sm:text-lg text-[#687386] leading-relaxed max-w-xl">
+            <p className="text-base sm:text-lg text-[#9FB0C7] leading-relaxed max-w-xl">
               Build your rocket, choose your mission, and experience the ultimate space adventure.
               Pilot custom multi-engine spacecraft across asteroid belts, planetary orbits, and real-time online squads.
             </p>
@@ -114,7 +115,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <button
               type="button"
               onClick={onPlayNow}
-              className="flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-display text-sm font-bold tracking-wider rv-btn-primary transform hover:-translate-y-0.5"
+              className="flex items-center gap-2.5 px-7 py-3.5 rounded-xl text-sm tracking-wider rv-btn-primary transform hover:-translate-y-0.5"
             >
               <Play className="w-4 h-4 fill-current" />
               PLAY NOW
@@ -123,37 +124,37 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <button
               type="button"
               onClick={onExploreModes}
-              className="flex items-center gap-2 px-5 py-3.5 rounded-xl font-display text-xs sm:text-sm font-bold tracking-wide rv-btn-secondary transform hover:-translate-y-0.5"
+              className="flex items-center gap-2 px-5 py-3.5 rounded-xl text-xs sm:text-sm tracking-wide rv-btn-blue transform hover:-translate-y-0.5"
             >
-              <Compass className="w-4 h-4 text-[#172033]" />
+              <Compass className="w-4 h-4 text-[#2789D8]" />
               EXPLORE MODES
             </button>
 
             <button
               type="button"
               onClick={onCustomizeRocket}
-              className="flex items-center gap-2 px-5 py-3.5 rounded-xl font-display text-xs sm:text-sm font-bold tracking-wide rv-btn-outline-accent transform hover:-translate-y-0.5"
+              className="flex items-center gap-2 px-5 py-3.5 rounded-xl text-xs sm:text-sm tracking-wide rv-btn-outline-accent transform hover:-translate-y-0.5"
             >
-              <Wrench className="w-4 h-4 text-[#D97706]" />
+              <Wrench className="w-4 h-4 text-[#F4A12F]" />
               CUSTOMIZE ROCKET
             </button>
           </div>
 
           {/* Live Telemetry Pills */}
           <div className="flex flex-wrap items-center gap-2.5 pt-2 text-xs">
-            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E1E7EF] text-[#687386] shadow-sm">
-              <Rocket className="w-4 h-4 text-[#F39A32]" />
+            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#131F33] border border-[#293A54] text-[#9FB0C7]">
+              <Rocket className="w-4 h-4 text-[#F4A12F]" />
               <span>Active Craft:</span>
-              <span className="font-semibold text-[#172033]">{activeRocket.name}</span>
+              <span className="font-display font-semibold text-[#F6F8FC]">{activeRocket.name}</span>
             </div>
 
-            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E1E7EF] text-[#172033] font-semibold shadow-sm">
-              <Coins className="w-4 h-4 text-[#F39A32]" />
+            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#131F33] border border-[#293A54] text-[#F6F8FC] font-display font-semibold">
+              <Coins className="w-4 h-4 text-[#F4A12F]" />
               <span>{coins.toLocaleString()} Credits</span>
             </div>
 
-            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E1E7EF] text-[#172033] font-semibold shadow-sm">
-              <Trophy className="w-4 h-4 text-[#D97706]" />
+            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#131F33] border border-[#293A54] text-[#F6F8FC] font-display font-semibold">
+              <Trophy className="w-4 h-4 text-[#2789D8]" />
               <span>
                 Best: {highScore.toLocaleString()} • {completedModeIds.length}/{GAME_MODES.length} Modes
               </span>
@@ -162,7 +163,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <button
               type="button"
               onClick={onOpenCommandHub}
-              className="px-3.5 py-2 rounded-xl bg-[#DCEBFF]/60 border border-[#BFDBFE] hover:bg-[#DCEBFF] text-[#172033] font-semibold transition"
+              className="px-3.5 py-2 rounded-xl rv-btn-secondary text-xs"
             >
               Open Full Game Menu →
             </button>
@@ -171,12 +172,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* Right Side: Live Realistic 3D Rocket Showcase */}
         <div className="lg:col-span-6 relative h-[360px] sm:h-[440px] lg:h-[520px] w-full flex items-center justify-center">
-          {/* Soft pedestal glow beneath rocket */}
           <div
             className="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full pointer-events-none"
             style={{
               background:
-                'radial-gradient(circle, rgba(220,235,255,0.9) 0%, rgba(255,241,221,0.5) 48%, transparent 72%)',
+                'radial-gradient(circle, rgba(39,137,216,0.28) 0%, rgba(244,161,47,0.16) 46%, transparent 72%)',
             }}
           />
 
@@ -185,7 +185,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <RocketPreviewCanvas
                 rocket={activeRocket}
                 interactive={false}
-                lightBackdrop={true}
+                lightBackdrop={false}
                 transparent={true}
                 environment={activeMode.environment}
                 quality={effectiveQuality}
@@ -194,13 +194,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           {/* Floating Aerospace Spec Badge */}
-          <div className="hidden sm:flex absolute bottom-6 right-4 z-20 items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#FFFFFF]/95 border border-[#E1E7EF] shadow-[0_10px_28px_rgba(23,32,51,0.08)]">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+          <div className="hidden sm:flex absolute bottom-6 right-4 z-20 items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#131F33]/92 backdrop-blur-md border border-[#293A54] shadow-[0_14px_32px_rgba(4,9,20,0.55)]">
+            <span className="flex items-center justify-center w-6 h-6 rounded-full rv-badge-green">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            </span>
             <div className="text-left">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-[#687386]">
+              <div className="text-[10px] font-display font-semibold uppercase tracking-wider text-[#657386]">
                 Live 3D Aerospace Model
               </div>
-              <div className="text-xs font-bold text-[#172033]">
+              <div className="font-display text-xs font-bold text-[#F6F8FC]">
                 {activeRocket.name} · {activeRocket.engineType.toUpperCase()} DRIVE
               </div>
             </div>
@@ -213,10 +215,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <button
           type="button"
           onClick={onExploreModes}
-          className="group flex flex-col items-center gap-1 text-[11px] font-display font-semibold tracking-[0.18em] uppercase text-[#687386] hover:text-[#172033] transition"
+          className="group flex flex-col items-center gap-1 text-[11px] font-display font-semibold tracking-[0.18em] uppercase text-[#657386] hover:text-[#F6F8FC] transition"
         >
           <span>Scroll to Explore</span>
-          <ChevronDown className="w-5 h-5 text-[#F39A32] animate-bounce" />
+          <ChevronDown className="w-5 h-5 text-[#F4A12F] animate-bounce" />
         </button>
       </div>
     </section>

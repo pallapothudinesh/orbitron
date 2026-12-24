@@ -214,30 +214,30 @@ export const SpaceExplorerScene: React.FC<SpaceExplorerSceneProps> = ({
       }}
       className="w-full h-full"
     >
-      <color attach="background" args={['#F1F4F8']} />
-      <fog attach="fog" args={['#F1F4F8', 22, 58]} />
+      <color attach="background" args={['#0E1729']} />
+      <fog attach="fog" args={['#0E1729', 24, 62]} />
       <StudioEnv />
 
-      {/* Neutral Aerospace Museum PBR Lighting */}
-      <ambientLight intensity={0.48} color="#ffffff" />
-      <hemisphereLight args={['#eef6ff', '#cbd5e1', 0.85]} />
+      {/* Crisp Deep Space Hangar PBR Lighting */}
+      <ambientLight intensity={0.68} color="#F6F8FC" />
+      <hemisphereLight args={['#e0f2fe', '#1e293b', 0.95]} />
       <directionalLight
         position={[7, 10, 8]}
-        intensity={2.2}
+        intensity={2.4}
         color="#fffaf0"
         castShadow
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
         shadow-bias={-0.0004}
       />
-      <directionalLight position={[-6, 4, -5]} intensity={1.15} color="#dbeafe" />
-      <directionalLight position={[4, -2, -7]} intensity={0.85} color="#fde68a" />
+      <directionalLight position={[-6, 4, -5]} intensity={1.45} color="#2789D8" />
+      <directionalLight position={[4, -2, -7]} intensity={1.15} color="#F4A12F" />
 
       {/* Museum Floor Grid & Pedestal Ring */}
-      <gridHelper args={[24, 24, '#cbd5e1', '#e2e8f0']} position={[0, -2.5, 0]} />
+      <gridHelper args={[24, 24, '#293A54', '#172338']} position={[0, -2.5, 0]} />
       <mesh position={[0, -2.51, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <ringGeometry args={[1.55, 2.75, 64]} />
-        <meshStandardMaterial color="#e2e8f0" roughness={0.55} metalness={0.2} />
+        <meshStandardMaterial color="#1D2C46" roughness={0.55} metalness={0.35} />
       </mesh>
 
       {/* Active Vehicle Model (lazy-loaded GLB or PBR reconstruction) */}
@@ -255,8 +255,8 @@ export const SpaceExplorerScene: React.FC<SpaceExplorerSceneProps> = ({
             <Suspense
               fallback={
                 <Html center>
-                  <div className="px-4 py-2.5 rounded-xl bg-white border border-[#E1E7EF] text-xs font-display font-bold text-[#172033] shadow-lg flex items-center gap-2 whitespace-nowrap">
-                    <span className="w-3 h-3 rounded-full border-2 border-[#F39A32] border-t-transparent animate-spin" />
+                  <div className="px-4 py-2.5 rounded-xl bg-[#131F33] border border-[#293A54] text-xs font-display font-bold text-[#F6F8FC] shadow-lg flex items-center gap-2 whitespace-nowrap">
+                    <span className="w-3 h-3 rounded-full border-2 border-[#F4A12F] border-t-transparent animate-spin" />
                     Loading NASA 3D Model...
                   </div>
                 </Html>

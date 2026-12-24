@@ -22,6 +22,7 @@ import { getGameModeById } from '../data/gameModes';
 import { ENVIRONMENT_META, PRESET_ROCKETS } from '../data/presets';
 import { useGameStore } from '../store/useGameStore';
 import { CockpitOverlay } from './CockpitOverlay';
+import { OrbitronLogo, OrbitronWordmark } from './OrbitronLogo';
 import { SettingsScreen } from './SettingsScreen';
 
 export const GameHud: React.FC = () => {
@@ -497,22 +498,23 @@ export const GameHud: React.FC = () => {
             }`}
           >
             {warpIntro ? (
-              <div className="text-center space-y-3 animate-pulse">
+              <div className="flex flex-col items-center text-center space-y-3 animate-pulse">
+                <OrbitronLogo size="lg" />
                 <div
-                  className={`font-display text-xs tracking-[0.45em] ${
-                    isCockpit ? 'text-[#E99B32]' : 'text-cyan-400'
+                  className={`font-display text-xs tracking-[0.35em] ${
+                    isCockpit ? 'text-[#E99B32]' : 'text-[#2789D8]'
                   }`}
                 >
-                  ENGAGING HYPERDRIVE
+                  <OrbitronWordmark /> // ENGAGING HYPERDRIVE
                 </div>
                 <div
-                  className={`font-display text-3xl md:text-5xl font-black ${
-                    isCockpit ? 'text-[#FFE0A0]' : 'text-white neon-text-blue'
+                  className={`font-display text-3xl md:text-5xl font-bold ${
+                    isCockpit ? 'text-[#FFE0A0]' : 'text-[#F6F8FC] neon-text-blue'
                   }`}
                 >
                   {mode.title}
                 </div>
-                <div className={`text-xs ${isCockpit ? 'text-[#b8a995]' : 'text-purple-300'}`}>
+                <div className={`text-xs ${isCockpit ? 'text-[#b8a995]' : 'text-[#9FB0C7]'}`}>
                   Loading {envMeta.name} • Spawning {activeRocket.name}
                 </div>
               </div>

@@ -28,6 +28,7 @@ import { ENVIRONMENT_META } from '../data/presets';
 import { useGameStore } from '../store/useGameStore';
 import { QUICK_CHAT_MESSAGES, useMultiplayerStore } from '../store/useMultiplayerStore';
 import { RocketPreviewCanvas } from '../three/RocketPreviewCanvas';
+import { OrbitronLogo } from './OrbitronLogo';
 import type { EnvironmentType } from '../types/game';
 import type { MultiplayerDifficulty, MultiplayerGameModeId } from '../types/multiplayer';
 
@@ -159,6 +160,7 @@ export const MultiplayerLobby: React.FC = () => {
         {/* TOP LOBBY HEADER */}
         <div className="flex flex-wrap items-center justify-between gap-4 glass-panel rounded-2xl p-4">
           <div className="flex items-center gap-3">
+            <OrbitronLogo size="sm" />
             <button
               onClick={leaveRoom}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-red-400 text-xs font-display font-bold text-slate-200 transition"
@@ -294,7 +296,7 @@ export const MultiplayerLobby: React.FC = () => {
                 rocket={inspectedPlayer?.rocketConfig ?? activeRocket}
                 environment={currentRoom.config.environment}
                 interactive
-                lightBackdrop
+                lightBackdrop={false}
               />
               {inspectedPlayer && (
                 <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-950/75 backdrop-blur-md border border-slate-800 text-[11px]">

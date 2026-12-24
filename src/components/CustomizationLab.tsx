@@ -19,6 +19,7 @@ import { AudioManager } from '../audio/AudioManager';
 import { ROCKET_COLOR_PRESETS, computeRocketStats } from '../data/presets';
 import { useGameStore } from '../store/useGameStore';
 import { RocketPreviewCanvas } from '../three/RocketPreviewCanvas';
+import { OrbitronLogo } from './OrbitronLogo';
 import {
   BodyLength,
   BodyMaterial,
@@ -92,23 +93,24 @@ export const CustomizationLab: React.FC = () => {
       }}
       className={`text-left px-3.5 py-2.5 rounded-xl border transition-all ${
         selected
-          ? 'bg-[#FFF1DD] border-[#F39A32] text-[#172033]'
-          : 'bg-[#F7F9FC] border-[#E1E7EF] text-[#172033] hover:border-[#F39A32]/60'
+          ? 'bg-[#F4A12F]/15 border-[#F4A12F] text-[#F6F8FC]'
+          : 'bg-[#0B1220] border-[#293A54] text-[#F6F8FC] hover:border-[#2789D8]'
       }`}
     >
       <div className="flex items-center justify-between">
         <span className="font-semibold text-sm">{label}</span>
-        {selected && <Check className="w-4 h-4 text-[#D97706]" />}
+        {selected && <Check className="w-4 h-4 text-[#F4A12F]" />}
       </div>
-      {sub && <p className="text-xs text-[#687386] mt-0.5">{sub}</p>}
+      {sub && <p className="text-xs text-[#657386] mt-0.5">{sub}</p>}
     </button>
   );
 
   return (
-    <div className="relative w-full h-full flex flex-col bg-[#F7F9FC] text-[#172033] overflow-hidden">
+    <div className="relative w-full h-full flex flex-col bg-[#0B1220] text-[#F6F8FC] overflow-hidden">
       {/* TOP BAR */}
-      <header className="z-20 flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-[#E1E7EF] bg-[#FFFFFF]">
+      <header className="z-20 flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-[#293A54] bg-[#0B1220]">
         <div className="flex items-center gap-3">
+          <OrbitronLogo size="sm" />
           <button
             onClick={goBackToHub}
             className="flex items-center gap-2 px-3.5 py-2 rounded-xl rv-btn-secondary text-sm font-semibold"
@@ -116,10 +118,10 @@ export const CustomizationLab: React.FC = () => {
             <ArrowLeft className="w-4 h-4" /> Back
           </button>
           <div>
-            <h1 className="font-display text-lg md:text-xl font-bold tracking-tight text-[#172033]">
+            <h1 className="font-display text-lg md:text-xl font-bold tracking-tight text-[#F6F8FC]">
               ROCKET CUSTOMIZATION LAB
             </h1>
-            <p className="text-xs text-[#687386]">
+            <p className="text-xs text-[#9FB0C7]">
               Real-time 3D engineering bay — drag to rotate, scroll to zoom
             </p>
           </div>
@@ -132,36 +134,34 @@ export const CustomizationLab: React.FC = () => {
             maxLength={24}
             onChange={(e) => setDraftRocket({ name: e.target.value })}
             placeholder="Name your rocket..."
-            className="px-3 py-2 rounded-xl bg-[#F7F9FC] border border-[#E1E7EF] text-sm text-[#172033] focus:outline-none focus:border-[#F39A32] w-44 font-semibold"
+            className="px-3 py-2 rounded-xl bg-[#131F33] border border-[#293A54] text-sm text-[#F6F8FC] focus:outline-none focus:border-[#2789D8] w-44 font-semibold"
           />
           <button
             onClick={() => {
               AudioManager.playUiClick();
               setPreviewMode((p) => !p);
             }}
-            className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium border transition ${
-              previewMode
-                ? 'bg-[#FFF1DD] border-[#F39A32] text-[#D97706]'
-                : 'rv-btn-secondary'
+            className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold border transition ${
+              previewMode ? 'rv-badge-orange' : 'rv-btn-secondary'
             }`}
           >
             <Eye className="w-4 h-4" /> {previewMode ? 'Edit Mode' : 'Preview'}
           </button>
           <button
             onClick={resetDraftRocket}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl rv-btn-secondary text-sm font-medium"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl rv-btn-secondary text-sm"
           >
             <RotateCcw className="w-4 h-4" /> Reset
           </button>
           <button
             onClick={() => handleSave(false)}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl rv-btn-outline-accent text-sm font-semibold"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl rv-btn-blue text-sm"
           >
             <Save className="w-4 h-4" /> Save
           </button>
           <button
             onClick={() => handleSave(true)}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl rv-btn-primary font-bold text-sm"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl rv-btn-primary text-sm"
           >
             <Check className="w-4 h-4" /> Save &amp; Equip
           </button>
@@ -171,13 +171,13 @@ export const CustomizationLab: React.FC = () => {
       {/* MAIN CONTENT */}
       <div className="flex-1 flex flex-col lg:flex-row min-h-0">
         {/* LIVE 3D PREVIEW STAGE */}
-        <div className="relative flex-1 min-h-[320px] bg-[#F1F4F8]">
+        <div className="relative flex-1 min-h-[320px] bg-[#0B1220]">
           <RocketPreviewCanvas
             rocket={draftRocket}
             boosting={previewBoost}
             autoRotate={autoRotate}
             interactive={true}
-            lightBackdrop={true}
+            lightBackdrop={false}
             controlsRef={controlsRef}
           />
 
@@ -185,14 +185,14 @@ export const CustomizationLab: React.FC = () => {
           <div className="absolute bottom-4 left-4 flex flex-wrap items-center gap-2 z-10">
             <button
               onClick={() => handleZoom(0.8)}
-              className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E1E7EF] hover:border-[#F39A32] text-[#172033] shadow-sm transition"
+              className="p-2 rounded-lg bg-[#131F33] border border-[#293A54] hover:border-[#2789D8] text-[#F6F8FC] shadow-sm transition"
               title="Zoom In"
             >
               <ZoomIn className="w-4 h-4" />
             </button>
             <button
               onClick={() => handleZoom(1.25)}
-              className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E1E7EF] hover:border-[#F39A32] text-[#172033] shadow-sm transition"
+              className="p-2 rounded-lg bg-[#131F33] border border-[#293A54] hover:border-[#2789D8] text-[#F6F8FC] shadow-sm transition"
               title="Zoom Out"
             >
               <ZoomOut className="w-4 h-4" />
@@ -201,8 +201,8 @@ export const CustomizationLab: React.FC = () => {
               onClick={() => setAutoRotate((r) => !r)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold border shadow-sm transition ${
                 autoRotate
-                  ? 'bg-[#FFF1DD] border-[#F39A32] text-[#D97706]'
-                  : 'bg-[#FFFFFF] border-[#E1E7EF] text-[#687386]'
+                  ? 'rv-badge-blue'
+                  : 'bg-[#131F33] border-[#293A54] text-[#657386]'
               }`}
             >
               {autoRotate ? 'Auto-Rotate: ON' : 'Auto-Rotate: OFF'}
@@ -211,8 +211,8 @@ export const CustomizationLab: React.FC = () => {
               onClick={() => setPreviewBoost((b) => !b)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold border shadow-sm transition ${
                 previewBoost
-                  ? 'bg-[#F39A32] border-[#D97706] text-white'
-                  : 'bg-[#FFFFFF] border-[#E1E7EF] text-[#172033] hover:border-[#F39A32]'
+                  ? 'bg-[#F4A12F] border-[#F4A12F] text-[#0B1220]'
+                  : 'bg-[#131F33] border-[#293A54] text-[#F6F8FC] hover:border-[#F4A12F]'
               }`}
             >
               {previewBoost ? 'Afterburner: MAX' : 'Test Afterburners'}
@@ -221,7 +221,7 @@ export const CustomizationLab: React.FC = () => {
 
           {/* Live Stats Overlay */}
           <div className="absolute top-4 left-4 w-56 rv-card rounded-xl p-3.5 z-10 pointer-events-none">
-            <div className="font-display text-xs font-bold tracking-wider text-[#172033] mb-2">
+            <div className="font-display text-xs font-bold tracking-wider text-[#F6F8FC] mb-2">
               {draftRocket.name || 'UNNAMED CRAFT'}
             </div>
             {(
@@ -233,13 +233,13 @@ export const CustomizationLab: React.FC = () => {
               ] as const
             ).map(([label, val]) => (
               <div key={label} className="mb-1.5 last:mb-0">
-                <div className="flex justify-between text-[11px] text-[#687386]">
+                <div className="flex justify-between text-[11px] text-[#9FB0C7]">
                   <span>{label}</span>
-                  <span className="font-bold text-[#172033]">{val}</span>
+                  <span className="font-display font-bold text-[#F6F8FC]">{val}</span>
                 </div>
-                <div className="h-1.5 rounded-full bg-[#EEF2F7] overflow-hidden">
+                <div className="h-1.5 rounded-full bg-[#0B1220] border border-[#293A54]/60 overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-[#F39A32] to-[#E5B45B] transition-all duration-300"
+                    className="h-full bg-gradient-to-r from-[#2789D8] to-[#F4A12F] transition-all duration-300"
                     style={{ width: `${val}%` }}
                   />
                 </div>
@@ -248,7 +248,7 @@ export const CustomizationLab: React.FC = () => {
           </div>
 
           {toast && (
-            <div className="absolute top-4 right-4 z-20 px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-sm font-semibold shadow-md">
+            <div className="absolute top-4 right-4 z-20 px-4 py-2 rounded-xl rv-badge-green text-sm font-semibold shadow-md">
               {toast}
             </div>
           )}
@@ -256,9 +256,9 @@ export const CustomizationLab: React.FC = () => {
 
         {/* CUSTOMIZATION CONTROLS SIDEBAR */}
         {!previewMode && (
-          <aside className="w-full lg:w-[410px] border-t lg:border-t-0 lg:border-l border-[#E1E7EF] bg-[#FFFFFF] flex flex-col max-h-[50vh] lg:max-h-full">
+          <aside className="w-full lg:w-[410px] border-t lg:border-t-0 lg:border-l border-[#293A54] bg-[#131F33] flex flex-col max-h-[50vh] lg:max-h-full">
             {/* Category Tabs */}
-            <div className="grid grid-cols-4 sm:grid-cols-7 lg:grid-cols-4 gap-1.5 p-3 border-b border-[#E1E7EF] bg-[#F7F9FC]">
+            <div className="grid grid-cols-4 sm:grid-cols-7 lg:grid-cols-4 gap-1.5 p-3 border-b border-[#293A54] bg-[#0B1220]">
               {TABS.map((tab) => (
                 <button
                   key={tab.id}
@@ -268,8 +268,8 @@ export const CustomizationLab: React.FC = () => {
                   }}
                   className={`flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-xs font-semibold transition border ${
                     activeTab === tab.id
-                      ? 'bg-[#FFF1DD] border-[#F39A32] text-[#D97706]'
-                      : 'bg-[#FFFFFF] border-[#E1E7EF] text-[#687386] hover:text-[#172033]'
+                      ? 'rv-badge-orange'
+                      : 'bg-[#131F33] border-[#293A54] text-[#9FB0C7] hover:text-[#F6F8FC] hover:border-[#2789D8]'
                   }`}
                 >
                   {tab.icon}

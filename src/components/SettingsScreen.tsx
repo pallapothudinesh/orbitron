@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowLeft, Gauge, Monitor, RotateCcw, Volume2 } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { GraphicsQuality } from '../types/game';
+import { OrbitronLogo } from './OrbitronLogo';
 
 const QUALITY_OPTIONS: Array<{ value: GraphicsQuality; label: string; hint: string }> = [
   { value: 'low', label: 'LOW', hint: '1x DPR, shadows off, fastest FPS' },
@@ -23,8 +24,9 @@ export const SettingsScreen: React.FC<{ onBack?: () => void }> = ({ onBack }) =>
   };
 
   return (
-    <div className="w-full h-full flex flex-col bg-[#F7F9FC] text-[#172033] overflow-hidden">
-      <header className="flex items-center gap-3 px-5 py-3.5 border-b border-[#E1E7EF] bg-[#FFFFFF]">
+    <div className="w-full h-full flex flex-col bg-[#0B1220] text-[#F6F8FC] overflow-hidden">
+      <header className="flex items-center gap-3 px-5 py-3.5 border-b border-[#293A54] bg-[#0B1220]">
+        <OrbitronLogo size="sm" />
         <button
           onClick={handleBack}
           className="flex items-center gap-2 px-3.5 py-2 rounded-xl rv-btn-secondary text-sm font-semibold"
@@ -32,10 +34,10 @@ export const SettingsScreen: React.FC<{ onBack?: () => void }> = ({ onBack }) =>
           <ArrowLeft className="w-4 h-4" /> Back
         </button>
         <div>
-          <h1 className="font-display text-xl font-bold tracking-tight text-[#172033]">
+          <h1 className="font-display text-xl font-bold tracking-tight text-[#F6F8FC]">
             SYSTEM SETTINGS
           </h1>
-          <p className="text-xs text-[#687386]">
+          <p className="text-xs text-[#9FB0C7]">
             Configure audio, graphics quality, and gameplay options
           </p>
         </div>
@@ -45,8 +47,8 @@ export const SettingsScreen: React.FC<{ onBack?: () => void }> = ({ onBack }) =>
         <div className="max-w-2xl mx-auto space-y-5">
           {/* Audio */}
           <section className="rv-card rounded-2xl p-6 space-y-4">
-            <div className="flex items-center gap-2 text-[#D97706] font-display text-sm font-bold">
-              <Volume2 className="w-4 h-4 text-[#F39A32]" /> AUDIO CONTROLS
+            <div className="flex items-center gap-2 text-[#F4A12F] font-display text-sm font-bold">
+              <Volume2 className="w-4 h-4 text-[#F4A12F]" /> AUDIO CONTROLS
             </div>
 
             {(
@@ -58,8 +60,8 @@ export const SettingsScreen: React.FC<{ onBack?: () => void }> = ({ onBack }) =>
             ).map(([label, key]) => (
               <div key={key} className="space-y-1.5">
                 <div className="flex justify-between text-sm">
-                  <span className="text-[#172033] font-medium">{label}</span>
-                  <span className="text-[#D97706] font-mono font-bold">
+                  <span className="text-[#F6F8FC] font-medium">{label}</span>
+                  <span className="font-display text-[#F4A12F] font-bold">
                     {Math.round(settings[key] * 100)}%
                   </span>
                 </div>
@@ -70,7 +72,7 @@ export const SettingsScreen: React.FC<{ onBack?: () => void }> = ({ onBack }) =>
                   step={0.05}
                   value={settings[key]}
                   onChange={(e) => updateSettings({ [key]: parseFloat(e.target.value) })}
-                  className="w-full accent-[#F39A32] cursor-pointer"
+                  className="w-full accent-[#F4A12F] cursor-pointer"
                 />
               </div>
             ))}
@@ -78,14 +80,14 @@ export const SettingsScreen: React.FC<{ onBack?: () => void }> = ({ onBack }) =>
 
           {/* Visuals */}
           <section className="rv-card rounded-2xl p-6 space-y-4">
-            <div className="flex items-center gap-2 text-[#172033] font-display text-sm font-bold">
-              <Monitor className="w-4 h-4 text-[#F39A32]" /> GRAPHICS &amp; CAMERA
+            <div className="flex items-center gap-2 text-[#2789D8] font-display text-sm font-bold">
+              <Monitor className="w-4 h-4 text-[#2789D8]" /> GRAPHICS &amp; CAMERA
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <div className="text-sm font-semibold text-[#172033]">Graphics Quality</div>
-                <div className="text-xs text-[#687386]">
+                <div className="text-sm font-semibold text-[#F6F8FC]">Graphics Quality</div>
+                <div className="text-xs text-[#9FB0C7]">
                   {QUALITY_OPTIONS.find((opt) => opt.value === settings.graphicsQuality)?.hint}
                 </div>
               </div>
@@ -96,8 +98,8 @@ export const SettingsScreen: React.FC<{ onBack?: () => void }> = ({ onBack }) =>
                     onClick={() => updateSettings({ graphicsQuality: q.value })}
                     className={`px-3.5 py-2 rounded-xl text-xs font-bold uppercase border transition ${
                       settings.graphicsQuality === q.value
-                        ? 'bg-[#FFF1DD] border-[#F39A32] text-[#D97706]'
-                        : 'bg-[#F7F9FC] border-[#E1E7EF] text-[#687386] hover:text-[#172033]'
+                        ? 'rv-badge-orange'
+                        : 'bg-[#0B1220] border-[#293A54] text-[#9FB0C7] hover:text-[#F6F8FC] hover:border-[#2789D8]'
                     }`}
                   >
                     {q.label}
@@ -106,18 +108,18 @@ export const SettingsScreen: React.FC<{ onBack?: () => void }> = ({ onBack }) =>
               </div>
             </div>
 
-            <label className="flex items-center justify-between cursor-pointer pt-3 border-t border-[#E1E7EF] gap-4">
+            <label className="flex items-center justify-between cursor-pointer pt-3 border-t border-[#293A54] gap-4">
               <div>
-                <div className="flex items-center gap-2 text-sm font-semibold text-[#172033]">
-                  <Gauge className="w-4 h-4 text-[#F39A32]" />
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#F6F8FC]">
+                  <Gauge className="w-4 h-4 text-[#F4A12F]" />
                   <span>Auto Performance Scaling</span>
                   {settings.autoPerformance && (
-                    <span className="px-2 py-0.5 rounded-full bg-[#DCEBFF] text-[10px] font-mono font-bold uppercase text-blue-800">
+                    <span className="px-2 py-0.5 rounded-full rv-badge-blue text-[10px] font-display font-bold uppercase">
                       Active: {effectiveQuality}
                     </span>
                   )}
                 </div>
-                <div className="text-xs text-[#687386]">
+                <div className="text-xs text-[#9FB0C7]">
                   Automatically steps quality down if FPS drops, up to your selected preset
                 </div>
               </div>
@@ -125,14 +127,14 @@ export const SettingsScreen: React.FC<{ onBack?: () => void }> = ({ onBack }) =>
                 type="checkbox"
                 checked={settings.autoPerformance}
                 onChange={(e) => updateSettings({ autoPerformance: e.target.checked })}
-                className="w-5 h-5 accent-[#F39A32] shrink-0"
+                className="w-5 h-5 accent-[#F4A12F] shrink-0"
               />
             </label>
 
-            <label className="flex items-center justify-between cursor-pointer pt-3 border-t border-[#E1E7EF]">
+            <label className="flex items-center justify-between cursor-pointer pt-3 border-t border-[#293A54]">
               <div>
-                <div className="text-sm font-semibold text-[#172033]">Camera Shake</div>
-                <div className="text-xs text-[#687386]">
+                <div className="text-sm font-semibold text-[#F6F8FC]">Camera Shake</div>
+                <div className="text-xs text-[#9FB0C7]">
                   Impact feedback during explosions and hits
                 </div>
               </div>
@@ -140,7 +142,7 @@ export const SettingsScreen: React.FC<{ onBack?: () => void }> = ({ onBack }) =>
                 type="checkbox"
                 checked={settings.cameraShake}
                 onChange={(e) => updateSettings({ cameraShake: e.target.checked })}
-                className="w-5 h-5 accent-[#F39A32]"
+                className="w-5 h-5 accent-[#F4A12F]"
               />
             </label>
           </section>
@@ -148,17 +150,17 @@ export const SettingsScreen: React.FC<{ onBack?: () => void }> = ({ onBack }) =>
           {/* Save Data */}
           <section className="rv-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div className="text-sm font-semibold text-[#172033]">
+              <div className="text-sm font-semibold text-[#F6F8FC]">
                 Reset Campaign &amp; Garage Data
               </div>
-              <div className="text-xs text-[#687386]">
+              <div className="text-xs text-[#9FB0C7]">
                 Clears credits, upgrades, missions, and custom builds
               </div>
             </div>
             {!confirmReset ? (
               <button
                 onClick={() => setConfirmReset(true)}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-50 border border-red-200 text-red-700 hover:bg-red-100 text-xs font-bold transition shrink-0"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-950/70 border border-red-500/40 text-red-300 hover:bg-red-900/70 text-xs font-bold transition shrink-0"
               >
                 <RotateCcw className="w-3.5 h-3.5" /> Reset Save
               </button>

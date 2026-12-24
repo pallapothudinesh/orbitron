@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, Play, Settings, User, X } from 'lucide-react';
 import { AudioManager } from '../../audio/AudioManager';
+import { OrbitronLogo, OrbitronWordmark } from '../OrbitronLogo';
 
 export type LandingSectionId =
   | 'hero'
@@ -54,47 +55,26 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full border-b border-[#E1E7EF] bg-[#FFFFFF]/95 backdrop-blur-md transition-shadow duration-200 ${
-        scrolled ? 'shadow-[0_6px_24px_rgba(23,32,51,0.07)]' : ''
+      className={`sticky top-0 z-50 w-full border-b border-[#293A54] bg-[#0B1220]/90 backdrop-blur-md transition-shadow duration-200 ${
+        scrolled ? 'shadow-[0_10px_30px_rgba(4,9,20,0.65)]' : ''
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        {/* Clickable Logo */}
+        {/* Clickable Official ORBITRON Logo */}
         <button
           type="button"
           onClick={() => handleLinkClick('hero')}
           className="flex items-center gap-2.5 group focus:outline-none shrink-0"
-          aria-label="ROCKETVERSE Home"
+          aria-label="ORBITRON Home"
         >
-          <span className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-[#FFF1DD] border border-[#F39A32]/40 group-hover:border-[#D97706] transition">
-            <svg
-              viewBox="0 0 32 32"
-              className="w-5 h-5 text-[#172033] group-hover:scale-105 transition-transform"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M16 3C19.8 7.4 21.5 12.6 21.5 18.5L25 22L22.5 25L18.5 23.2H13.5L9.5 25L7 22L10.5 18.5C10.5 12.6 12.2 7.4 16 3Z"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeLinejoin="round"
-              />
-              <circle cx="16" cy="13.5" r="2.2" fill="#F39A32" />
-              <path
-                d="M13.5 25.5L16 29.5L18.5 25.5"
-                stroke="#F39A32"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
-          <span className="font-display text-lg sm:text-xl font-bold tracking-[0.08em] text-[#172033]">
-            ROCKET<span className="text-[#F39A32]">VERSE</span>
-          </span>
+          <OrbitronLogo
+            size="sm"
+            className="group-hover:border-[#F4A12F] group-hover:shadow-[0_0_20px_rgba(244,161,47,0.3)] transition"
+          />
+          <OrbitronWordmark className="text-lg sm:text-xl font-bold" />
         </button>
 
-        {/* Desktop Nav Links */}
+        {/* Desktop Nav Links (Space Grotesk 500-600) */}
         <nav className="hidden lg:flex items-center gap-0.5" aria-label="Primary Navigation">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
@@ -103,15 +83,15 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => handleLinkClick(item.id)}
-                className={`relative whitespace-nowrap px-3 py-2 text-sm font-medium transition-colors rounded-lg ${
+                className={`relative whitespace-nowrap px-3 py-2 font-display text-sm transition-colors rounded-lg ${
                   isActive
-                    ? 'text-[#D97706] bg-[#FFF1DD]/70'
-                    : 'text-[#172033] hover:text-[#F39A32] hover:bg-[#F7F9FC]'
+                    ? 'font-semibold text-[#F4A12F] bg-[#131F33]'
+                    : 'font-medium text-[#F6F8FC]/85 hover:text-[#F6F8FC] hover:bg-[#131F33]/75'
                 }`}
               >
                 {item.label}
                 {isActive && (
-                  <span className="absolute left-3 right-3 bottom-1 h-0.5 rounded-full bg-[#F39A32]" />
+                  <span className="absolute left-3 right-3 bottom-1 h-0.5 rounded-full bg-[#F4A12F]" />
                 )}
               </button>
             );
@@ -122,7 +102,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
               AudioManager.playUiClick();
               onOpenExplorer();
             }}
-            className="whitespace-nowrap px-3 py-2 text-sm font-semibold rounded-lg text-[#D97706] bg-[#FFF1DD]/80 hover:bg-[#FFF1DD] transition ml-1"
+            className="whitespace-nowrap px-3 py-2 font-display text-sm font-semibold rounded-lg rv-badge-blue hover:bg-[#2789D8]/28 hover:border-[#2789D8] transition ml-1"
           >
             Space Explorer
           </button>
@@ -136,7 +116,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
               AudioManager.playUiClick();
               onOpenProfile();
             }}
-            className="p-2 rounded-lg border border-[#E1E7EF] bg-[#FFFFFF] text-[#172033] hover:text-[#F39A32] hover:border-[#F39A32]/60 hover:bg-[#FFF1DD]/40 transition"
+            className="p-2 rounded-lg border border-[#293A54] bg-[#131F33] text-[#F6F8FC] hover:text-[#2789D8] hover:border-[#2789D8] transition"
             title="Pilot Profile & Hangar"
             aria-label="Open Pilot Profile"
           >
@@ -149,7 +129,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
               AudioManager.playUiClick();
               onOpenSettings();
             }}
-            className="p-2 rounded-lg border border-[#E1E7EF] bg-[#FFFFFF] text-[#172033] hover:text-[#F39A32] hover:border-[#F39A32]/60 hover:bg-[#FFF1DD]/40 transition"
+            className="p-2 rounded-lg border border-[#293A54] bg-[#131F33] text-[#F6F8FC] hover:text-[#2789D8] hover:border-[#2789D8] transition"
             title="System Settings"
             aria-label="Open Settings"
           >
@@ -159,7 +139,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
           <button
             type="button"
             onClick={onPlayNow}
-            className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap shrink-0 px-5 py-2.5 rounded-xl font-display text-xs font-bold tracking-wider rv-btn-primary"
+            className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap shrink-0 px-5 py-2.5 rounded-xl text-xs tracking-wider rv-btn-primary"
           >
             <Play className="w-3.5 h-3.5 fill-current" />
             PLAY NOW
@@ -168,7 +148,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
           <button
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
-            className="lg:hidden p-2 rounded-lg border border-[#E1E7EF] bg-[#FFFFFF] text-[#172033]"
+            className="lg:hidden p-2 rounded-lg border border-[#293A54] bg-[#131F33] text-[#F6F8FC]"
             aria-label="Toggle Menu"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -178,7 +158,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#E1E7EF] bg-[#FFFFFF] px-4 py-4 space-y-3 shadow-lg">
+        <div className="lg:hidden border-t border-[#293A54] bg-[#0B1220] px-4 py-4 space-y-3 shadow-2xl">
           <div className="grid grid-cols-2 gap-2">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
@@ -187,10 +167,10 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => handleLinkClick(item.id)}
-                  className={`px-3 py-2.5 rounded-xl text-left text-xs font-semibold border transition ${
+                  className={`px-3 py-2.5 rounded-xl text-left font-display text-xs border transition ${
                     isActive
-                      ? 'bg-[#FFF1DD] border-[#F39A32] text-[#D97706]'
-                      : 'bg-[#F7F9FC] border-[#E1E7EF] text-[#172033] hover:border-[#F39A32]/50'
+                      ? 'bg-[#131F33] border-[#F4A12F] text-[#F4A12F] font-semibold'
+                      : 'bg-[#131F33] border-[#293A54] text-[#F6F8FC] font-medium hover:border-[#2789D8]'
                   }`}
                 >
                   {item.label}
@@ -204,9 +184,9 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
               setMobileOpen(false);
               onOpenExplorer();
             }}
-            className="w-full py-2.5 rounded-xl rv-btn-outline-accent text-xs font-bold"
+            className="w-full py-2.5 rounded-xl rv-btn-blue text-xs"
           >
-            Open NASA Space Explorer (18 Vehicles)
+            Open NASA Space Explorer (61 Vehicles)
           </button>
           <button
             type="button"
@@ -214,7 +194,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
               setMobileOpen(false);
               onPlayNow();
             }}
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-display text-xs font-bold tracking-wider rv-btn-primary"
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-xs tracking-wider rv-btn-primary"
           >
             <Play className="w-4 h-4 fill-current" /> PLAY NOW
           </button>

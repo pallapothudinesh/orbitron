@@ -172,7 +172,7 @@ function bindClientListeners(): void {
     useMultiplayerStore.setState((state) => {
       const nextNotifs = [...state.notifications];
       if (status === 'connected' && state.connectionStatus === 'reconnecting') {
-        nextNotifs.push(makeNotif('Reconnected to Rocketverse multiplayer server.', 'success'));
+        nextNotifs.push(makeNotif('Reconnected to ORBITRON multiplayer server.', 'success'));
       } else if (status === 'reconnecting' && attempt === 1) {
         nextNotifs.push(makeNotif('Connection lost — attempting automatic reconnect...', 'warning'));
       }

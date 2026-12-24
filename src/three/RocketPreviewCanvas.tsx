@@ -131,28 +131,29 @@ export const RocketPreviewCanvas: React.FC<RocketPreviewCanvasProps> = ({
             </>
           ) : (
             <>
-              <color attach="background" args={['#040814']} />
-              <fog attach="fog" args={['#040814', 28, 95]} />
-              <ambientLight intensity={0.26} color="#475569" />
-              <hemisphereLight args={['#1e3a5f', '#1c1008', 0.42]} />
+              <color attach="background" args={['#0B1220']} />
+              <fog attach="fog" args={['#0B1220', 26, 90]} />
+              <ambientLight intensity={0.42} color="#94a3b8" />
+              <hemisphereLight args={['#38bdf8', '#131F33', 0.65]} />
               <directionalLight
                 position={[6, 8, 6]}
                 intensity={2.45}
-                color="#e2f1ff"
+                color="#F6F8FC"
                 castShadow={effectiveQuality !== 'low'}
                 shadow-mapSize-width={effectiveQuality === 'high' ? 1024 : 512}
                 shadow-mapSize-height={effectiveQuality === 'high' ? 1024 : 512}
                 shadow-bias={-0.0004}
               />
-              {/* Dual Cyan & Warm-Amber Rim Lighting */}
-              <directionalLight position={[-7, 3.8, -5.5]} intensity={1.75} color="#22d3ee" />
-              <directionalLight position={[5.8, -3.2, -6.5]} intensity={1.65} color="#ff8a2b" />
+              {/* Dual Cosmic Blue & Rocket Orange Rim Lighting */}
+              <directionalLight position={[-7, 3.8, -5.5]} intensity={1.85} color="#2789D8" />
+              <directionalLight position={[5.8, -3.2, -6.5]} intensity={1.75} color="#F4A12F" />
               {effectiveQuality !== 'low' && (
                 <>
-                  <pointLight position={[1.5, 4.2, 3.2]} intensity={1.15} distance={16} color="#7dd3fc" />
-                  <pointLight position={[-2.5, -2.8, 2.2]} intensity={0.85} distance={14} color="#fb923c" />
+                  <pointLight position={[1.5, 4.2, 3.2]} intensity={1.15} distance={16} color="#2789D8" />
+                  <pointLight position={[-2.5, -2.8, 2.2]} intensity={0.9} distance={14} color="#F4A12F" />
                 </>
               )}
+              <gridHelper args={[24, 24, '#293A54', '#131F33']} position={[0, -2.1, 0]} />
               <Stars radius={80} depth={40} count={starCount} factor={3.2} saturation={0.35} fade speed={0.8} />
             </>
           )}
@@ -166,13 +167,15 @@ export const RocketPreviewCanvas: React.FC<RocketPreviewCanvasProps> = ({
             autoRotateSpeed={1.4}
           />
         </>
-      ) : lightBackdrop ? (
+      ) : lightBackdrop || transparent ? (
         <>
-          <ambientLight intensity={0.62} color="#ffffff" />
-          <hemisphereLight args={['#eef6ff', '#cbd5e1', 0.85]} />
-          <directionalLight position={[7, 8, 6]} intensity={2.4} color="#fffaf0" />
-          <directionalLight position={[-6, 3.5, -4]} intensity={1.3} color="#93c5fd" />
-          <directionalLight position={[5, -3, -5]} intensity={1.05} color="#f39a32" />
+          <ambientLight intensity={lightBackdrop ? 0.62 : 0.48} color="#ffffff" />
+          <hemisphereLight
+            args={lightBackdrop ? ['#eef6ff', '#cbd5e1', 0.85] : ['#2789D8', '#0B1220', 0.72]}
+          />
+          <directionalLight position={[7, 8, 6]} intensity={2.45} color="#F6F8FC" />
+          <directionalLight position={[-6, 3.5, -4]} intensity={1.65} color="#2789D8" />
+          <directionalLight position={[5, -3, -5]} intensity={1.35} color="#F4A12F" />
           <ShowcaseRig rocket={rocket} boosting={false} quality={effectiveQuality} />
         </>
       ) : (
