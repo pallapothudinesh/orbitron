@@ -48,7 +48,7 @@ const server = http.createServer((req, res) => {
     const stats = roomManager.getStats();
     sendJson(res, 200, {
       status: 'ok',
-      service: 'rocketverse-multiplayer',
+      service: 'orbitron-multiplayer',
       port: PORT,
       uptimeSec: Math.round((Date.now() - startedAt) / 1000),
       roomsCount: stats.roomsCount,
@@ -177,5 +177,5 @@ process.on('SIGINT', () => shutdown('SIGINT'));
 process.on('SIGTERM', () => shutdown('SIGTERM'));
 
 server.listen(PORT, HOST, () => {
-  console.log(`[server] Rocketverse multiplayer server listening on http://${HOST}:${PORT} (WS: /ws, /)`);
+  console.log(`[server] ORBITRON multiplayer server listening on http://${HOST}:${PORT} (WS: /ws, /)`);
 });

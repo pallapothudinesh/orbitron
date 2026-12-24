@@ -18,8 +18,8 @@ import type {
   WorldSnapshot,
 } from '../types/multiplayer';
 
-const PLAYER_ID_KEY = 'rocketverse_mp_player_id';
-const USERNAME_KEY = 'rocketverse_mp_username';
+const PLAYER_ID_KEY = 'orbitron_mp_player_id';
+const USERNAME_KEY = 'orbitron_mp_username';
 const SNAPSHOT_BUFFER_LIMIT = 6;
 const CHAT_HISTORY_LIMIT = 80;
 const NOTIFICATION_LIMIT = 8;

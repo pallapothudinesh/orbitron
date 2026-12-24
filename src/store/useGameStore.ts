@@ -21,7 +21,7 @@ import {
 } from '../types/game';
 import { AudioManager } from '../audio/AudioManager';
 
-const STORAGE_KEY = 'rocketverse_save_v1';
+const STORAGE_KEY = 'orbitron_save_v1';
 
 interface PersistedData {
   coins: number;
